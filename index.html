@@ -5,22 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Rubik 3D - User Manual & Invers Lengkap (Final Fix)</title>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-	
-	<!-- MathJax (SVG) -->
-  <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['\\[', '\\]'], ['$$', '$$']],
-        processEscapes: true,
-        packages: { '[+]': ['ams'] },
-        tags: 'ams'
-      },
-      svg: { fontCache: 'global', scale: 1, minScale: 0.5 }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-	
+
+    <!-- MathJax (SVG) -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [
+                    ['$', '$'],
+                    ['\\(', '\\)']
+                ],
+                displayMath: [
+                    ['\\[', '\\]'],
+                    ['$$', '$$']
+                ],
+                processEscapes: true,
+                packages: { '[+]': ['ams'] },
+                tags: 'ams'
+            },
+            svg: { fontCache: 'global', scale: 1, minScale: 0.5 }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+
     <style>
         :root {
             --primary: #3498db;
@@ -30,30 +37,47 @@
             --light: #ecf0f1;
             --cube-size: 240px;
         }
-        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', 'Poppins', sans-serif; }
-        body { 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+        body {
             background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%);
-            color: var(--dark); 
-            line-height: 1.4; 
+            color: var(--dark);
+            line-height: 1.4;
             padding: 1rem;
             min-height: 100vh;
         }
-        .section { max-width: 1300px; margin: 0 auto; }
+        .section {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
         .section-title {
             font-size: 2rem;
             font-weight: bold;
             text-align: center;
             color: #FFD700;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
             animation: goldPulse 1.5s infinite ease-in-out;
             display: inline-block;
         }
         @keyframes goldPulse {
-            0% { color: #FFD700; transform: scale(1); }
-            50% { color: #FFC107; transform: scale(1.02); }
-            100% { color: #FFD700; transform: scale(1); }
+            0% {
+                color: #FFD700;
+                transform: scale(1);
+            }
+            50% {
+                color: #FFC107;
+                transform: scale(1.02);
+            }
+            100% {
+                color: #FFD700;
+                transform: scale(1);
+            }
         }
-        .rubiks-container { 
+        .rubiks-container {
             display: grid;
             grid-template-columns: minmax(280px, 1fr) minmax(260px, 360px);
             gap: 1.5rem;
@@ -61,7 +85,7 @@
             margin: 1.5rem 0;
         }
         .cube-wrapper {
-            background: rgba(255,255,255,0.3);
+            background: rgba(255, 255, 255, 0.3);
             border-radius: 24px;
             padding: 15px;
             backdrop-filter: blur(2px);
@@ -70,7 +94,7 @@
             align-items: center;
             gap: 24px;
         }
-        .cube-container { 
+        .cube-container {
             perspective: 1300px;
             perspective-origin: 50% 50%;
             display: flex;
@@ -80,47 +104,79 @@
             user-select: none;
             margin-top: 30px;
         }
-        .cube-container:active { cursor: grabbing; }
-        .rubiks-cube { 
-            width: var(--cube-size); 
-            height: var(--cube-size); 
-            position: relative; 
-            transform-style: preserve-3d; 
+        .cube-container:active {
+            cursor: grabbing;
+        }
+        .rubiks-cube {
+            width: var(--cube-size);
+            height: var(--cube-size);
+            position: relative;
+            transform-style: preserve-3d;
             transform: rotateX(-22deg) rotateY(-25deg);
             transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
         }
-        .face { 
-            position: absolute; 
-            width: var(--cube-size); 
-            height: var(--cube-size); 
+        .face {
+            position: absolute;
+            width: var(--cube-size);
+            height: var(--cube-size);
             border: 2px solid #1a1a2e;
-            display: grid; 
-            grid-template-columns: repeat(3,1fr); 
-            grid-template-rows: repeat(3,1fr); 
-            gap: 4px; 
-            padding: 4px; 
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 4px;
+            padding: 4px;
             background: #1e1e2f;
             border-radius: 12px;
-            box-shadow: inset 0 0 12px rgba(0,0,0,0.3), 0 8px 20px rgba(0,0,0,0.2);
+            box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.2);
         }
-        .front { transform: translateZ(calc(var(--cube-size)/2)); }
-        .back { transform: rotateY(180deg) translateZ(calc(var(--cube-size)/2)); }
-        .right { transform: rotateY(90deg) translateZ(calc(var(--cube-size)/2)); }
-        .left { transform: rotateY(-90deg) translateZ(calc(var(--cube-size)/2)); }
-        .top { transform: rotateX(90deg) translateZ(calc(var(--cube-size)/2)); }
-        .bottom { transform: rotateX(-90deg) translateZ(calc(var(--cube-size)/2)); }
-        .cubelet { 
-            border-radius: 8px; 
-            border: 1px solid rgba(0,0,0,0.25);
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.3), 0 1px 2px rgba(0,0,0,0.1);
+        .front {
+            transform: translateZ(calc(var(--cube-size)/2));
         }
-        .red { background: #e74c3c; background: radial-gradient(circle at 35% 35%, #ff6b5e, #c0392b); }
-        .blue { background: #3498db; background: radial-gradient(circle at 35% 35%, #5dade2, #2874a6); }
-        .green { background: #2ecc71; background: radial-gradient(circle at 35% 35%, #58d68d, #1e8449); }
-        .yellow { background: #f1c40f; background: radial-gradient(circle at 35% 35%, #f9e79f, #d4ac0d); }
-        .white { background: #ffffff; background: radial-gradient(circle at 35% 35%, #fdfefe, #d5d8dc); }
-        .orange { background: #e67e22; background: radial-gradient(circle at 35% 35%, #f0b27a, #ca6f1e); }
-        
+        .back {
+            transform: rotateY(180deg) translateZ(calc(var(--cube-size)/2));
+        }
+        .right {
+            transform: rotateY(90deg) translateZ(calc(var(--cube-size)/2));
+        }
+        .left {
+            transform: rotateY(-90deg) translateZ(calc(var(--cube-size)/2));
+        }
+        .top {
+            transform: rotateX(90deg) translateZ(calc(var(--cube-size)/2));
+        }
+        .bottom {
+            transform: rotateX(-90deg) translateZ(calc(var(--cube-size)/2));
+        }
+        .cubelet {
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.25);
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3), 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .red {
+            background: #e74c3c;
+            background: radial-gradient(circle at 35% 35%, #ff6b5e, #c0392b);
+        }
+        .blue {
+            background: #3498db;
+            background: radial-gradient(circle at 35% 35%, #5dade2, #2874a6);
+        }
+        .green {
+            background: #2ecc71;
+            background: radial-gradient(circle at 35% 35%, #58d68d, #1e8449);
+        }
+        .yellow {
+            background: #f1c40f;
+            background: radial-gradient(circle at 35% 35%, #f9e79f, #d4ac0d);
+        }
+        .white {
+            background: #ffffff;
+            background: radial-gradient(circle at 35% 35%, #fdfefe, #d5d8dc);
+        }
+        .orange {
+            background: #e67e22;
+            background: radial-gradient(circle at 35% 35%, #f0b27a, #ca6f1e);
+        }
+
         .step-notification-under-cube {
             background: #2c3e50e6;
             backdrop-filter: blur(8px);
@@ -130,93 +186,160 @@
             font-weight: bold;
             font-size: 1rem;
             text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
             border-left: 5px solid #f39c12;
             width: fit-content;
             max-width: 90%;
             margin-top: 70px !important;
         }
-        .rubiks-controls { 
-            background: rgba(255,255,255,0.85);
+        .rubiks-controls {
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(8px);
             border-radius: 24px;
             padding: 1rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
             max-height: 600px;
             overflow-y: auto;
         }
-        .control-section { 
-            background: white; 
-            padding: 0.8rem; 
-            border-radius: 18px; 
-            margin-bottom: 1rem; 
+        .control-section {
+            background: white;
+            padding: 0.8rem;
+            border-radius: 18px;
+            margin-bottom: 1rem;
         }
-        .control-section h3 { 
-            margin-bottom: 0.6rem; 
-            font-size: 0.9rem; 
-            font-weight: 700; 
+        .control-section h3 {
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            font-weight: 700;
             border-left: 4px solid var(--primary);
             padding-left: 8px;
         }
-        .btn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-        .btn-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .btn-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-        .btn { 
-            padding: 6px 0; 
-            background: #eef2f5; 
-            border-radius: 40px; 
-            border: none; 
-            cursor: pointer; 
-            font-weight: 600; 
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .btn-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .btn-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .btn {
+            padding: 6px 0;
+            background: #eef2f5;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
             font-size: 0.75rem;
             transition: 0.2s;
             color: #2c3e50;
         }
-        .btn:hover { transform: translateY(-2px); background: #e2e8f0; }
-        .btn-invers { background: #e67e22; color: white; }
-        .btn-computer { background: #9b59b6; color: white; }
-        .btn-step { background: #f39c12; color: white; }
-        .btn-accent { background: var(--primary); color: white; }
-        .btn-secondary { background: var(--secondary); color: white; }
-        .btn-undo { background: #e67e22; color: white; }
-        .computer-status { 
-            background: #f8f9fa; 
-            padding: 0.5rem; 
-            border-radius: 30px; 
-            text-align: center; 
-            font-size: 0.75rem; 
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #e2e8f0;
+        }
+        .btn-invers {
+            background: #e67e22;
+            color: white;
+        }
+        .btn-computer {
+            background: #9b59b6;
+            color: white;
+        }
+        .btn-step {
+            background: #f39c12;
+            color: white;
+        }
+        .btn-accent {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+        .btn-undo {
+            background: #e67e22;
+            color: white;
+        }
+        .computer-status {
+            background: #f8f9fa;
+            padding: 0.5rem;
+            border-radius: 30px;
+            text-align: center;
+            font-size: 0.75rem;
             border-left: 4px solid #9b59b6;
             margin-top: 8px;
         }
-        .game-info { 
-            margin-top: 0.8rem; 
-            background: white; 
-            border-radius: 18px; 
-            padding: 0.5rem 0.8rem; 
-            display: flex; 
-            justify-content: space-between; 
+        .game-info {
+            margin-top: 0.8rem;
+            background: white;
+            border-radius: 18px;
+            padding: 0.5rem 0.8rem;
+            display: flex;
+            justify-content: space-between;
         }
-        .timer, .moves { font-weight: 700; background: #f1f3f5; padding: 4px 12px; border-radius: 40px; font-size: 0.85rem; }
-        .game-message { margin-top: 0.5rem; padding: 0.5rem; border-radius: 40px; display: none; font-weight: bold; text-align: center; }
-        .game-message.success { background: #d4edda; color: #155724; display: block; }
-        .reset-view-wrapper { display: flex; justify-content: center; margin-top: 4px; }
+        .timer,
+        .moves {
+            font-weight: 700;
+            background: #f1f3f5;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+        .game-message {
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 40px;
+            display: none;
+            font-weight: bold;
+            text-align: center;
+        }
+        .game-message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        .reset-view-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 4px;
+        }
+        /* TOMBOL FLOATING DENGAN TEKS USER MANUAL */
         .floating-help {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
+            bottom: 25px;
+            right: 25px;
+            padding: 12px 22px;
+            border-radius: 50px;
             background: var(--primary);
             color: white;
             border: none;
-            font-size: 24px;
+            font-size: 18px;
+            font-weight: 600;
             cursor: pointer;
             z-index: 999;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            transition: transform 0.2s;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s, background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.3px;
         }
-        .floating-help:hover { transform: scale(1.05); background: #2980b9; }
+        .floating-help:hover {
+            transform: scale(1.05);
+            background: #2980b9;
+        }
+        .floating-help:active {
+            transform: scale(0.95);
+        }
+        /* Modal manual tetap sama */
         .user-manual-modal {
             display: none;
             position: fixed;
@@ -228,7 +351,7 @@
         .manual-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(3px);
         }
         .manual-box {
@@ -241,7 +364,7 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.3);
         }
         .manual-header {
             background: linear-gradient(135deg, var(--primary), #2980b9);
@@ -293,6 +416,7 @@
             justify-content: center;
             font-size: 1rem;
             font-weight: bold;
+            flex-shrink: 0;
         }
         .manual-section h4 {
             font-size: 1.1rem;
@@ -302,7 +426,8 @@
             border-left: 3px solid var(--accent);
             padding-left: 0.75rem;
         }
-        .manual-section p, .manual-section ul {
+        .manual-section p,
+        .manual-section ul {
             font-size: 0.95rem;
             line-height: 1.6;
             color: #334155;
@@ -329,826 +454,1178 @@
         .manual-content {
             counter-reset: section-counter;
         }
-        /* Hapus style card sebelumnya */
-        .manual-inner {
-            display: block;
+        .drag-hint {
+            font-size: 0.65rem;
+            text-align: center;
+            margin-top: 8px;
+            color: #5d6e85;
+            background: #eef2fa;
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 50px;
         }
-        .manual-card {
-            background: transparent;
-            border-left: none;
-            box-shadow: none;
-            padding: 0;
-            border-radius: 0;
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
         }
-        .drag-hint { font-size: 0.65rem; text-align: center; margin-top: 8px; color: #5d6e85; background: #eef2fa; display: inline-block; padding: 2px 10px; border-radius: 50px; }
-        .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
         @media (max-width: 900px) {
-            .rubiks-container { grid-template-columns: 1fr; }
-            :root { --cube-size: 210px; }
+            .rubiks-container {
+                grid-template-columns: 1fr;
+            }
+            :root {
+                --cube-size: 210px;
+            }
+            .floating-help {
+                padding: 10px 16px;
+                font-size: 15px;
+                bottom: 15px;
+                right: 15px;
+            }
         }
     </style>
 </head>
 <body>
-<section id="rubik" class="section">
-    <div class="flex-between">
-        <h2 class="section-title"><b>🧩 BiMath: Rubik 3D • Invers Lengkap</b></h2>
-        <div class="drag-hint">🖱️ Geser mouse untuk memutar kubus</div>
+    <section id="rubik" class="section">
+        <div class="flex-between">
+            <h2 class="section-title"><b>🧩 BiMath: Rubik 3D • Invers Lengkap</b></h2>
+            <div class="drag-hint">🖱️ Geser mouse untuk memutar kubus</div>
+        </div>
+        <div class="rubiks-container">
+            <div class="cube-wrapper">
+                <div class="cube-container" id="cube-container-drag">
+                    <div class="rubiks-cube" id="rubiks-cube"></div>
+                </div>
+                <div id="step-notification-cube" class="step-notification-under-cube" style="display: none;"></div>
+            </div>
+            <div class="rubiks-controls">
+                <div class="control-section">
+                    <h3>🌀 Sisi Luar (dengan invers)</h3>
+                    <div class="btn-grid">
+                        <button class="btn" id="rotate-front">F</button><button class="btn btn-invers" id="rotate-front-prime">F'</button><button class="btn" id="rotate-front-2">F2</button>
+                        <button class="btn" id="rotate-back">B</button><button class="btn btn-invers" id="rotate-back-prime">B'</button><button class="btn" id="rotate-back-2">B2</button>
+                        <button class="btn" id="rotate-right">R</button><button class="btn btn-invers" id="rotate-right-prime">R'</button><button class="btn" id="rotate-right-2">R2</button>
+                        <button class="btn" id="rotate-left">L</button><button class="btn btn-invers" id="rotate-left-prime">L'</button><button class="btn" id="rotate-left-2">L2</button>
+                        <button class="btn" id="rotate-up">U</button><button class="btn btn-invers" id="rotate-up-prime">U'</button><button class="btn" id="rotate-up-2">U2</button>
+                        <button class="btn" id="rotate-down">D</button><button class="btn btn-invers" id="rotate-down-prime">D'</button><button class="btn" id="rotate-down-2">D2</button>
+                    </div>
+                </div>
+                <div class="control-section">
+                    <h3>⚙️ Lapisan Tengah (dengan invers)</h3>
+                    <div class="btn-grid-3">
+                        <button class="btn" id="rotate-middle-vertical">M</button>
+                        <button class="btn btn-invers" id="rotate-middle-vertical-prime">M'</button>
+                        <button class="btn" id="rotate-middle-vertical-2">M2</button>
+                        <button class="btn" id="rotate-middle-equatorial">E</button>
+                        <button class="btn btn-invers" id="rotate-middle-equatorial-prime">E'</button>
+                        <button class="btn" id="rotate-middle-equatorial-2">E2</button>
+                        <button class="btn" id="rotate-middle-standing">S</button>
+                        <button class="btn btn-invers" id="rotate-middle-standing-prime">S'</button>
+                        <button class="btn" id="rotate-middle-standing-2">S2</button>
+                    </div>
+                </div>
+                <div class="control-section">
+                    <h3>🎓 Mode Teori Grup</h3>
+                    <div class="btn-grid-3">
+                        <button class="btn btn-accent" id="demo-inverse">Invers</button>
+                        <button class="btn btn-accent" id="demo-commutator">Komutator</button>
+                        <button class="btn btn-accent" id="demo-conjugation">Konjugasi</button>
+                        <button class="btn btn-accent" id="demo-noncomm">Non-Komutatif</button>
+                    </div>
+                    <div id="learning-output" style="margin-top:6px; font-size:0.7rem; text-align:center;"></div>
+                </div>
+                <div class="control-section">
+                    <h3>🎥 Pandangan</h3>
+                    <button class="btn btn-accent" id="reset-view" style="width:100%;">⟳ Reset View</button>
+                </div>
+                <div class="control-section">
+                    <h3>🎮 Game & Solver</h3>
+                    <div class="btn-grid-4">
+                        <button class="btn btn-accent" id="scramble-cube">🎲 Acak</button>
+                        <button class="btn btn-secondary" id="reset-cube">🔄 Reset</button>
+                        <button class="btn btn-undo" id="undo-move">↩️ Undo</button>
+                        <button class="btn btn-computer" id="solve-cube">⚡ Solve</button>
+                        <button class="btn btn-step" id="solve-step">⏩ Step</button>
+                    </div>
+                    <div style="margin-top: 8px; display: flex; gap: 8px; align-items: center;">
+                        <label style="font-size: 0.7rem;">Kecepatan:</label>
+                        <select id="solve-speed" style="padding: 3px 6px; font-size: 0.7rem;">
+                            <option value="2000">2 dtk</option>
+                            <option value="1000" selected>1 dtk</option>
+                            <option value="500">0.5 dtk</option>
+                            <option value="120">Cepat</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="computer-status" id="computer-status">✨ Siap bermain! Geser kubus.</div>
+                <div class="game-info">
+                    <div class="timer">⏱️ <span id="timer">00:00</span></div>
+                    <div class="moves">📊 <span id="move-counter">0</span></div>
+                </div>
+                <div id="game-message" class="game-message"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOMBOL FLOATING DENGAN TEKS "❓ User Manual" -->
+    <button id="open-manual" class="floating-help">❓ User Manual</button>
+
+    <div class="user-manual-modal" id="user-manual-modal">
+        <div class="manual-overlay"></div>
+        <div class="manual-box">
+            <div class="manual-header">
+                <span>📖 BiMath: User Manual Lengkap & Panduan Permainan Rubik 3D</span>
+                <button id="close-manual" style="background:transparent;border:none;color:white;font-size:1.5rem;cursor:pointer;">✖</button>
+            </div>
+            <div class="manual-content">
+                <div class="manual-article">
+                    <!-- SECTION 1 -->
+                    <div class="manual-section">
+                        <h3>🎯 Pengenalan Game</h3>
+                        <p align="justify">
+                            <strong>Rubik 3D Interaktif</strong> bukan sekadar simulasi kubus. Ini adalah suatu <strong>laboratorium matematika dan psikomotorik</strong> yang memungkinkan Anda menjelajahi aspek <strong>teori grup, algoritma, dan ruang tiga dimensi</strong> secara langsung. Setiap putaran jari (atau klik tombol) mencerminkan operasi abstrak dalam matematika modern.
+                        </p>
+                        <p align="justify">
+                            Dilengkapi dengan <strong>timer, penghitung langkah, solver otomatis, dan mode step-by-step</strong>, game ini dirancang untuk melatih <strong>kemampuan spasial, memori prosedural, dan penalaran logis</strong>.
+                        </p>
+                    </div>
+                    <!-- SECTION 2 -->
+                    <div class="manual-section">
+                        <h3>📐 Matematika di Balik Rubik: Teori Grup</h3>
+                        <p>
+                            Setiap gerakan Rubik (<b>F, R, U, L, B, D,</b> serta invers dan kuadratnya) adalah <strong>elemen grup simetri</strong>. Grup Rubik (disebut <strong>Rubik's Cube Group</strong>) memiliki orde sekitar $\pmb{4,3\times 10^{19}}$ kemungkinan konfigurasi namun semua dapat dipecahkan dalam $\leq 20$ gerakan (God's Number).
+                        </p>
+                        <p>
+                            <b>🔹 Komutator</b> $\pmb{[A,B] = A B A^{-1} B^{-1}}$ : Menghasilkan efek yang hanya mengubah beberapa bagian kubus tanpa mengganggu yang lain – dasar penyusun algoritma speedcubing.<br>
+                            <strong>🔹 Konjugasi $\pmb{A B A^{-1}}$</strong> : Memindahkan "efek" dari suatu gerakan ke lokasi lain – analog dengan perubahan basis dalam aljabar linear.<br>
+                            <strong>🔹 Non‑komutatif</strong> : $\pmb{F R \neq R F}$ mengajarkan bahwa urutan operasi sangat penting, seperti perkalian matriks atau komposisi fungsi.
+                        </p>
+                        <p>
+                            Memahami struktur grup membantu Anda <strong>menyusun strategi penyelesaian</strong>, memprediksi hasil, dan menciptakan algoritma sendiri.
+                        </p>
+                    </div>
+                    <!-- SECTION 3 - Manfaat Edukasi -->
+                    <div class="manual-section">
+                        <h3>🧠 Manfaat Edukasi: Nalar Matematika, Kognitif & Psikomotorik</h3>
+                        <p><strong>Psikomotorik</strong> dalam konteks Rubik berarti <strong>koordinasi antara penglihatan, otak, dan tangan</strong> (atau klik mouse) untuk mengeksekusi urutan gerakan dengan presisi dan kecepatan. Game ini melatih:</p>
+                        <ul>
+                            <li><strong>Memori otot (muscle memory)</strong> – Dengan mengulang gerakan, Anda akan otomatis menghafal algoritma tanpa berpikir sadar.</li>
+                            <li><strong>Rotasi mental (mental rotation)</strong> – Kemampuan membayangkan bagaimana suatu sisi berubah setelah gerakan tertentu, sangat penting dalam geometri dan teknik.</li>
+                            <li><strong>Perencanaan ke depan (forward planning)</strong> – Sebelum menekan tombol Step, coba tebak apa yang akan terjadi; lalu cocokkan dengan hasil aktual.</li>
+                            <li><strong>Debugging algoritma</strong> – Jika solve otomatis berjalan, amati setiap langkah dan pahami mengapa langkah itu dipilih (invers dari history).</li>
+                        </ul>
+                        <p><strong>💡 Tips implementasi teori ke praktik:</strong> Gunakan tombol <strong>Komutator</strong> dan <strong>Konjugasi</strong> untuk melihat bagaimana operasi grup bekerja. Kemudian coba buat <em>algoritma sederhana</em> sendiri, misalnya menukar dua sudut tanpa merusak yang lain. Ini adalah inti dari <strong>matematika eksperimental</strong>.</p>
+
+                        <h4>🔢 Daya Nalar Matematika</h4>
+                        <ul>
+                            <li><strong>Pengenalan Pola (Pattern Recognition):</strong> Mengidentifikasi ulangan gerakan dan simetri untuk mempercepat solusi.</li>
+                            <li><strong>Penalaran Deduktif:</strong> Menyusun langkah-langkah logis dari kondisi awal menuju kondisi akhir.</li>
+                            <li><strong>Pemahaman Grup & Permutasi:</strong> Konsep abstrak seperti komposisi fungsi, invers, dan non-komutativitas menjadi nyata.</li>
+                            <li><strong>Optimalisasi Algoritma:</strong> Belajar memilih urutan gerakan paling efisien – dasar dari pemrograman dan rekayasa perangkat lunak.</li>
+                        </ul>
+
+                        <h4>🧠 Aspek Kognitif</h4>
+                        <ul>
+                            <li><strong>Memori Kerja (Working Memory):</strong> Menyimpan dan memanipulasi urutan gerakan dalam pikiran.</li>
+                            <li><strong>Fleksibilitas Kognitif:</strong> Beralih antara berbagai strategi penyelesaian (layer-by-layer, CFOP, Roux, dll.).</li>
+                            <li><strong>Perhatian Terfokus:</strong> Mempertahankan konsentrasi tinggi selama menyelesaikan kubus.</li>
+                            <li><strong>Pemecahan Masalah (Problem Solving):</strong> Mengidentifikasi sub-masalah dan menyelesaikannya secara bertahap.</li>
+                        </ul>
+
+                        <h4>✋ Aspek Psikomotorik</h4>
+                        <ul>
+                            <li><strong>Koordinasi Mata-Tangan:</strong> Menghubungkan apa yang dilihat dengan gerakan jari atau klik mouse.</li>
+                            <li><strong>Kecepatan Reaksi:</strong> Merespons perubahan konfigurasi dengan gerakan cepat dan tepat.</li>
+                            <li><strong>Ketepatan Gerakan (Fine Motor Skills):</strong> Eksekusi putaran tanpa mengganggu bagian lain.</li>
+                            <li><strong>Memori Prosedural:</strong> Algoritma yang dihafal menjadi gerakan otomatis tanpa berpikir sadar.</li>
+                        </ul>
+
+                        <h4>🌱 Manfaat Lainnya</h4>
+                        <ul>
+                            <li><strong>Kesabaran & Ketekunan:</strong> Mengajarkan bahwa kegagalan adalah bagian dari proses belajar.</li>
+                            <li><strong>Berpikir Sistematis:</strong> Melatih pendekatan terstruktur dalam menyelesaikan masalah kompleks.</li>
+                            <li><strong>Kreativitas:</strong> Menemukan algoritma baru atau variasi gerakan yang lebih efisien.</li>
+                            <li><strong>Rasa Percaya Diri:</strong> Keberhasilan memecahkan kubus meningkatkan keyakinan akan kemampuan diri.</li>
+                        </ul>
+                    </div>
+                    <!-- SECTION 4 -->
+                    <div class="manual-section">
+                        <h3>🌀 Daftar Gerakan Lengkap</h3>
+                        <p><strong>Sisi Luar (90°, 180°, invers)</strong><br>
+                            F, F', F2 &nbsp; | &nbsp; B, B', B2 &nbsp; | &nbsp; R, R', R2 &nbsp; | &nbsp; L, L', L2 &nbsp; | &nbsp; U, U', U2 &nbsp; | &nbsp; D, D', D2</p>
+                        <p><strong>Lapisan Tengah (middle layers)</strong><br>
+                            M (vertikal antara R dan L), E (equatorial antara U dan D), S (standing antara F dan B) — juga dilengkapi invers dan kuadrat.</p>
+                        <p><em>Notasi:</em> ' = berlawanan arah jarum jam, 2 = setengah putaran (180°).</p>
+                    </div>
+                    <!-- SECTION 5 -->
+                    <div class="manual-section">
+                        <h3>🎮 Fitur Game & Solver Cerdas</h3>
+                        <ul>
+                            <li><strong>Acak</strong> – Mengacak kubus dengan 28 gerakan acak (hanya sisi luar). Timer mulai otomatis saat gerakan pertama Anda.</li>
+                            <li><strong>Reset</strong> – Kembali ke keadaan terselesaikan (solved).</li>
+                            <li><strong>Undo</strong> – Membatalkan gerakan terakhir (dengan invers). Berguna untuk eksplorasi.</li>
+                            <li><strong>Solve Otomatis</strong> – Menjalankan invers dari seluruh riwayat gerakan Anda. Ini mengajarkan <strong>konsep invers dalam grup</strong>.</li>
+                            <li><strong>Step</strong> – Menjalankan solve satu per satu, dengan notifikasi langsung di bawah rubik. Sangat baik untuk <strong>belajar algoritma</strong>.</li>
+                            <li><strong>Kecepatan Solve</strong> – Atur interval antar langkah (1 detik, 0,5 detik, dll).</li>
+                        </ul>
+                        <p><strong>Mode Teori Grup</strong> di panel kanan: demonstrasi langsung <strong>Invers, Komutator, Konjugasi, dan Non‑Komutatif</strong> — teoretis dan praktis dalam satu klik.</p>
+                    </div>
+                    <!-- SECTION 6 -->
+                    <div class="manual-section">
+                        <h3>🏆 Tantangan untuk Meningkatkan Nalar</h3>
+                        <ul>
+                            <li><strong>Challenge 1</strong> – Acak kubus, lalu selesaikan hanya dengan tombol <strong>Step</strong> (tanpa solve otomatis). Prediksi setiap langkah sebelum menekannya.</li>
+                            <li><strong>Challenge 2</strong> – Gunakan <strong>Komutator</strong> untuk membuat pola “dot” di tengah setiap sisi. Amati bagaimana [F,R] hanya mengubah 4 kubus.</li>
+                            <li><strong>Challenge 3</strong> – Buat urutan gerakan yang mengembalikan kubus ke kondisi semula (identitas) tetapi bukan hanya invers langsung. Contoh: R U R' U' R U R' U' (dikenal sebagai "seksy move") — ini adalah komutator yang menghasilkan identitas setelah 6 kali.</li>
+                            <li><strong>Challenge 4</strong> – Jelaskan secara matematis mengapa <strong>F R ≠ R F</strong>. Hubungkan dengan <strong>non‑abelian group</strong>.</li>
+                        </ul>
+                        <p>Setiap tantangan memperkuat <strong>penalaran deduktif, kemampuan abstraksi, dan keterampilan pemecahan masalah</strong> — kompetensi inti dalam STEM.</p>
+                    </div>
+                    <!-- SECTION 7 -->
+                    <div class="manual-section">
+                        <h3>⚠️ Catatan Teknis & Tips (Versi Terbaru)</h3>
+                        <ul>
+                            <li>Timer dimulai saat gerakan <strong>pertama kali</strong> dilakukan (setelah reset atau load halaman).</li>
+                            <li>Solver bekerja dengan membalik riwayat gerakan (inverse). Jika Anda melakukan gerakan acak lalu tekan Solve, kubus akan kembali ke keadaan semula — <strong>pembuktian langsung konsep invers grup</strong>.</li>
+                            <li><strong>Lapisan tengah (M, E, S) telah diperbaiki</strong> sehingga inversnya tepat. Tombol "Step" dan "Solve" sekarang selalu akurat.</li>
+                            <li>Jika Solve berjalan terlalu cepat, pilih kecepatan yang lebih lambat untuk mengamati setiap langkah.</li>
+                            <li>Gunakan <strong>Reset View</strong> jika orientasi kubus terbalik akibat drag mouse.</li>
+                            <li>Untuk pengalaman psikomotorik maksimal, coba <strong>bayangkan gerakan di kepala</strong> sebelum mengklik tombol, lalu cocokkan dengan animasi.</li>
+                        </ul>
+                    </div>
+                    <!-- SECTION 8 - Sejarah, Rekor, Tokoh (sudah lengkap) -->
+                    <div class="manual-section">
+                        <h3>🧩 Sejarah Permainan Rubik dalam Perspektif Teori Grup</h3>
+                        <h4>1. Pendahuluan</h4>
+                        <p align="justify">
+                            Permainan <b><i>Rubik’s Cube</i></b> bukan sekadar teka-teki mekanik, tetapi merupakan objek matematis yang sangat kaya, khususnya dalam cabang Teori Grup. Kubus ini menjadi contoh konkret bagaimana struktur abstrak dalam matematika dapat muncul dalam bentuk permainan yang intuitif dan visual.
+                        </p>
+                        <p align="justify">
+                            Dengan memandang setiap putaran sisi sebagai generator dari suatu grup, kita dapat menganalisis seluruh konfigurasi kubus sebagai elemen-elemen grup tersebut. Pendekatan ini memungkinkan kita untuk tidak hanya memahami mengapa kubus dapat dipecahkan, tetapi juga menghitung jumlah langkah minimal yang diperlukan (dikenal sebagai "bilangan Tuhan") serta mengkarakterisasi sifat-sifat aljabar seperti subgrup, koset, dan automorfisme dari ruang keadaan kubus.
+                        </p>
+                        <p align="justify">
+                            Lebih jauh lagi, analisis struktur grup pada <i>Rubik’s Cube</i> yang secara formal dikenal sebagai <b>Grup Rubik ($G$)</b> memberikan wawasan mendalam mengenai konsep komutativitas dan konjugasi. Karena urutan putaran yang berbeda menghasilkan hasil yang berbeda (non-abelian), permainan ini menjadi sarana praktis untuk mempelajari <i>commutator</i>, yang dalam praktiknya merupakan fondasi bagi pembuatan algoritma manipulasi potongan spesifik tanpa merusak orientasi bagian kubus lainnya.
+                        </p>
+                        <p align="justify">
+                            Eksplorasi dalam tulisan/kajian ini akan berfokus pada dekomposisi grup tersebut menjadi faktor-faktor yang lebih sederhana melalui teorema isomorfisma, serta penerapan teori representasi untuk memetakan setiap permutasi posisi dan orientasi sudut maupun tepi. Dengan memahami interaksi antara aksi grup pada himpunan pewarnaan wajah kubus, kita dapat merumuskan bukti matematis atas batasan-batasan fisik yang ada, seperti mengapa mustahil untuk memutar satu sudut tunggal atau menukar hanya dua buah potongan tepi tanpa memengaruhi elemen lainnya.
+                        </p>
+                        <p align="justify">Sebagai penutup, integrasi antara logika komputasional dan teori grup ini tidak hanya memperkaya strategi penyelesaian teka-teki, tetapi juga merefleksikan keindahan simetri yang menjadi jantung dari matematika modern.</p>
+
+                        <h4>2. Asal-Usul <i>Rubik’s Cube</i></h4>
+                        <p align="justify">
+                            <i>Rubik’s Cube</i> diciptakan pada tahun 1974 oleh Ernő Rubik, seorang profesor arsitektur dari Budapest. Awalnya, kubus ini dirancang sebagai alat bantu pembelajaran untuk membantu mahasiswa memahami konsep transformasi ruang tiga dimensi.
+                        </p>
+                        <p align="justify">
+                            Menariknya, pada tahap awal, Rubik sendiri belum mengetahui cara mengembalikan kubus ke keadaan semula setelah diacak. Hal ini menunjukkan bahwa kompleksitas Rubik’s Cube jauh melampaui desain awalnya.
+                        </p>
+                        <p align="justify">
+                            Pada tahun 1980, permainan ini mulai dipasarkan secara global oleh Ideal Toy Corporation dan segera menjadi fenomena dunia.
+                        </p>
+                        <p align="justify">
+                            Butuh waktu lebih dari satu bulan bagi Ernő Rubik untuk menemukan kembali cara menyusun kubusnya yang pertama kali teracak. Pengalaman pribadi inilah yang kemudian mendorongnya mengajukan paten di Hungaria pada tahun 1975 (paten HU 170062), meskipun kendala birokrasi dan blokade ekonomi saat itu menunda produksi massal hingga beberapa tahun kemudian. Setelah debut internasionalnya, kubus ini meledak dalam budaya populer: lebih dari 100 juta unit terjual dalam dua tahun pertama, memicu berbagai kejuaraan dunia pertama yang diadakan di Budapest pada tahun 1982. Hingga kini, Rubik’s Cube tidak hanya menjadi mainan terlaris sepanjang masa, tetapi juga alat bantu riset dalam ilmu komputer (pencarian jalur terpendek, algoritma heuristic) serta media ekspresi seni kontemporer.
+                        </p>
+                        <p align="justify">
+                            Transformasi <i>Rubik’s Cube</i> dari sebuah prototipe kayu menjadi ikon global tidak lepas dari daya tarik universalnya yang menantang kecerdasan manusia. Keberhasilan komersialnya di era 1980-an melahirkan komunitas "speedcubing" yang terus berkembang hingga hari ini, di mana rekor dunia penyelesaian kubus terus dipecahkan dalam hitungan detik. Fenomena ini membuktikan bahwa mekanisme yang awalnya hanya ditujukan untuk tujuan pedagogi arsitektur, ternyata menyimpan kompleksitas matematis yang sangat luas.
+                        </p>
+                        <p align="justify">
+                            Selain dampaknya dalam budaya populer, warisan terbesar Ernő Rubik terletak pada bagaimana kubus ini menginspirasi lintas disiplin ilmu. Dalam matematika, ia menjadi laboratorium hidup untuk menguji teorema grup; dalam informatika, ia menjadi tolak ukur efisiensi algoritma pencarian. Dengan demikian, <i>Rubik’s Cube</i> telah berevolusi dari sekadar teka-teki mekanik menjadi sebuah standar emas dalam studi tentang kompleksitas, logika, dan persistensi manusia dalam memecahkan masalah.
+                        </p>
+
+                        <h4>3. <i>Rubik’s Cube</i> sebagai Objek Matematis</h4>
+                        <p align="justify">
+                            Secara matematis, <i>Rubik’s Cube</i> dapat dimodelkan sebagai suatu sistem permutasi. Setiap gerakan pada kubus merupakan operasi yang mengubah posisi dan orientasi potongan-potongan kecil (cubies).
+                        </p>
+                        <p>
+                            Dalam kerangka Teori Grup:
+                        </p>
+                        <ul align="justify">
+                            <li> Setiap konfigurasi kubus adalah elemen dari suatu grup.</li>
+                            <li> Setiap rotasi (misalnya U, R, L, F, B, D) adalah operasi grup.</li>
+                            <li> Kombinasi gerakan membentuk komposisi fungsi.</li>
+                        </ul>
+                        <p align="justify">
+                            Grup <i>Rubik’s Cube</i> merupakan grup hingga (finite group) yang sangat besar, dengan jumlah konfigurasi sekitar:
+                            $$
+                            43{,}252{,}003{,}274{,}489{,}856{,}000
+                            $$
+                            Jumlah ini menunjukkan kompleksitas luar biasa dari struktur yang tampak sederhana.
+                        </p>
+
+                        <p align="justify">
+                            Secara formal, grup Rubik’s Cube sering dinotasikan sebagai \(\mathcal{G}\). Grup ini bukanlah grup abelian, artinya urutan gerakan sangat menentukan hasil akhir (misalnya, \(U\) kemudian \(R\) berbeda dengan \(R\) kemudian \(U\)). Anggota grup adalah semua kemungkinan konfigurasi yang dapat dicapai dari keadaan terpecahkan (identitas) dengan rangkaian gerakan legal. Fakta penting: tidak semua permutasi warna pada kubus dapat dicapai; ada tiga kendala invarian yang membatasi ruang keadaan:
+                        </p>
+                        <ol align="justify">
+                            <li><b>Invarian paritas posisi</b>: Permutasi total sudut dan sisi harus memiliki paritas yang sama (keduanya genap atau keduanya ganjil).</li>
+                            <li><b>Invarian orientasi sudut</b>: Jumlah putaran sudut (modulo 3) harus nol.</li>
+                            <li><b>Invarian orientasi sisi</b>: Jumlah flip sisi (modulo 2) harus nol.</li>
+                        </ol>
+                        <p align="justify">
+                            Akibat ketiga invarian ini, dari \(8! \cdot 3^8 \cdot 12! \cdot 2^{12}\) kemungkinan susunan warna (sekitar \(5{,}19 \times 10^{20}\)), hanya \(1/12\) yang merupakan konfigurasi legal, tepatnya \(\frac{8! \cdot 3^7 \cdot 12! \cdot 2^{10}}{2} = 43.252.003.274.489.856.000\).
+                        </p>
+
+                        <p align="justify">
+                            Struktur grup Rubik’s Cube dapat diuraikan menjadi subgrup-subgrup yang penting, misalnya subgrup yang hanya menggunakan gerakan <i>half-turn</i> (180°) pada dua sisi yang berdekatan, atau subgrup <i>squares</i> (U, D, R, L, F, B dengan masing-masing hanya putaran 180°). Subgrup ini membantu dalam pengembangan metode penyelesaian cepat (speedcubing) seperti metode CFOP (Cross, F2L, OLL, PLL) atau metode Roux. Setiap metode pada dasarnya adalah dekomposisi dari elemen grup \(\mathcal{G}\) menjadi produk dari subgrup yang lebih sederhana.
+                        </p>
+
+                        <p align="justify">
+                            Salah satu masalah paling terkenal dalam studi grup Rubik’s Cube adalah pencarian <b>“Bilangan Tuhan” (<i>God’s number</i>)</b>, yaitu jumlah langkah minimal yang cukup untuk menyelesaikan kubus dari konfigurasi tersulit sekalipun, di mana satu langkah didefinisikan sebagai putaran 90° (seperempat putaran) atau 180° (setengah putaran) tergantung metrik yang digunakan. Pada tahun 2010, tim peneliti (termasuk Morley Davidson, John Dethridge, Tomas Rokicki, dan Herbert Kociemba) membuktikan secara komputasi bahwa <b>Bilangan Tuhan dalam metrik <i>half-turn</i> adalah 20</b>. Artinya, setiap konfigurasi legal dapat diselesaikan dalam 20 gerakan atau kurang, dan ada konfigurasi (seperti pola “superflip” dengan semua sisi terbalik ditambah pertukaran empat sudut) yang membutuhkan tepat 20 gerakan. Dalam metrik <i>quarter-turn</i> (hanya putaran 90° dihitung sebagai satu langkah, 180° dihitung dua langkah), Bilangan Tuhan adalah 26.
+                        </p>
+
+                        <p align="justify">
+                            Teori grup tidak hanya digunakan untuk analisis teoretis, tetapi juga menjadi landasan bagi algoritma penyelesaian otomatis, seperti algoritma <b>Kociemba</b> yang memanfaatkan subgrup \(G_1 = \langle U,D,R^2,L^2,F^2,B^2 \rangle\) dan \(G_2 = \langle U^2,D^2,R^2,L^2,F^2,B^2 \rangle\) untuk memecah ruang pencarian. Algoritma <b>Thistlethwaite</b> (1981) juga menggunakan rantai subgrup normal untuk menurunkan batas atas Bilangan Tuhan secara bertahap. Implementasi modern dari algoritma ini mampu menyelesaikan kubus acak dalam hitungan milidetik.
+                        </p>
+
+                        <p align="justify">
+                            Selain grup, Rubik’s Cube juga menjadi model untuk mempelajari konsep <b>graf Cayley</b>: simpul-simpul adalah konfigurasi, sisi-sisi menghubungkan konfigurasi yang terpisah oleh satu gerakan. Diameter graf Cayley dari grup Rubik’s Cube tepat adalah Bilangan Tuhan (20 dalam metrik half-turn). Studi tentang diameter, automorfisme grup, dan representasi permutasi dari kubus telah memberikan wawasan mendalam tentang struktur grup simetris \(S_{48}\) yang dibatasi oleh invarian.
+                        </p>
+
+                        <p align="justify">
+                            Sebagai penutup bagian ini, pemodelan Rubik’s Cube sebagai grup matematis tidak hanya memperkaya Teori Grup dengan contoh konkret yang menarik, tetapi juga memberikan alat yang ampuh untuk merancang strategi penyelesaian, menganalisis kompleksitas algoritmik, dan bahkan menginspirasi penelitian dalam kecerdasan buatan (pencarian heuristik) serta kimia molekuler (struktur simetri molekul).
+                        </p>
+
+                        <h4>4. Konsep Teori Grup dalam <i>Rubik’s Cube</i></h4>
+                        <p align="justify">
+                            Beberapa konsep penting dalam teori grup yang muncul dalam Rubik’s Cube antara lain:
+                        </p>
+
+                        <h5> a. Grup dan Operasi</h5>
+                        <p align="justify">
+                            <i>Rubik’s Cube</i> membentuk grup non-abelian, artinya:
+                            $$
+                            AB \neq BA
+                            $$
+                            Urutan langkah sangat menentukan hasil akhir.
+                        </p>
+                        <p align="justify">
+                            Secara formal, grup Rubik’s Cube dinotasikan sebagai \(\mathcal{G} = \langle U, D, R, L, F, B \rangle\), yaitu grup yang dibangkitkan oleh enam putaran dasar ($U$ = atas searah jarum jam, $D$ = bawah, $R$ = kanan, $L$ = kiri, $F$ = depan, $B$ = belakang). Karena grup ini non-abelian, kita dapat menemukan pasangan gerakan yang tidak komutatif. Contoh paling sederhana: lakukan gerakan \(U\) (putar atas 90° searah) kemudian \(R\) (putar kanan 90°), hasilnya berbeda dengan \(R\) kemudian \(U\). Perbedaan ini dapat dilihat pada kubus nyata: posisi sudut kanan-depan-atas akan berpindah secara berbeda. Sifat non-komutatif inilah yang menjadikan Rubik’s Cube menantang sekaligus kaya akan struktur aljabar.
+                        </p>
+
+                        <h5> b. Identitas dan Invers</h5>
+                        <ul align="justify">
+                            <li> Keadaan kubus yang terselesaikan adalah elemen identitas.</li>
+                            <li> Setiap langkah memiliki invers (misalnya $R$ memiliki invers $R^{-1}$).</li>
+                        </ul>
+                        <p align="justify">
+                            Lebih lanjut, invers dari suatu rangkaian gerakan $A = g_1 g_2 \cdots g_k$ adalah $A^{-1} = g_k^{-1} \dots g_2^{-1} g_1^{-1}$, yaitu urutan dibalik dan setiap gerakan diganti dengan arah kebalikannya. Dalam praktik speedcubing, konsep invers digunakan untuk membatalkan efek suatu algoritma. Misalnya, algoritma populer <b>"seksy move"</b> $(R U R' U')$ memiliki invers $(U R U' R')$. Perhatikan bahwa $(R U R' U')^6$ akan kembali ke identitas, menunjukkan bahwa elemen tersebut berorde $6$ dalam grup $\mathcal{G}$.
+                        </p>
+
+                        <h5> c. Subgrup dan Algoritma</h5>
+                        <p align="justify">
+                            Algoritma dalam <i>Rubik’s Cube</i> sebenarnya adalah elemen-elemen tertentu dalam grup yang menghasilkan efek spesifik, seperti:
+                        </p>
+                        <ul align="justify">
+                            <li> Menukar dua sudut </li>
+                            <li> Memutar orientasi sisi tertentu</li>
+                        </ul>
+                        <p align="justify">
+                            Subgrup digunakan untuk membatasi gerakan agar hanya memodifikasi bagian tertentu tanpa merusak bagian lain.
+                        </p>
+                        <p align="justify">
+                            Contoh konkret: algoritma <b>\(R U R' U'\)</b> (dikenal sebagai <i>seksy move</i>) adalah elemen grup yang mempengaruhi hanya 4 cubies (dua sudut dan dua sisi) pada lapisan atas dan kanan, sementara sisanya relatif tetap. Algoritma <b>\(R U R' U R U^2 R'\)</b> (disebut <i>Sune</i>) adalah elemen subgrup yang hanya memutar tiga sudut lapisan atas tanpa mengacak lapisan bawah, sehingga sangat berguna dalam metode penyelesaian lapis demi lapis. Subgrup yang penting misalnya \(\mathcal{H} = \langle U, D, R^2, L^2, F^2, B^2 \rangle\), yaitu himpunan semua konfigurasi yang dapat dicapai hanya dengan putaran 180° pada sisi kanan, kiri, depan, belakang ditambah putaran bebas pada atas dan bawah. Subgrup ini memiliki struktur yang lebih sederhana dan digunakan dalam algoritma Thistlethwaite untuk menurunkan batas atas bilangan Tuhan.
+                        </p>
+                        <p align="justify">
+                            Dari sudut pandang aljabar, algoritma penyelesaian seperti CFOP sebenarnya adalah dekomposisi elemen grup menjadi produk dari subgrup: pertama subgrup yang membentuk cross dan F2L (subgrup yang mempertahankan lapisan bawah), kemudian subgrup orientasi sudut dan sisi (OLL), terakhir subgrup permutasi (PLL). Setiap tahap bekerja pada koset dari subgrup tertentu.
+                        </p>
+
+                        <h5> d. Orbits dan Stabilizer</h5>
+                        <p>
+                            Dalam teori grup:
+                        </p>
+                        <ul align="justify">
+                            <li> Orbit menggambarkan posisi yang dapat dicapai oleh suatu elemen.</li>
+                            <li> Stabilizer adalah himpunan operasi yang mempertahankan bagian tertentu tetap tetap.</li>
+                        </ul>
+                        <p>
+                            Konsep ini digunakan dalam strategi penyelesaian bertahap.
+                        </p>
+                        <p align="justify">
+                            Misalkan kita perhatikan sebuah sudut tertentu, misalnya sudut yang berada di posisi kanan-atas-depan ($FRU$). <b>Orbit</b> dari sudut tersebut adalah himpunan semua 8 posisi sudut yang dapat ditempatinya melalui rangkaian gerakan legal. Karena kubus Rubik memungkinkan setiap sudut mencapai semua 8 posisi sudut (meskipun dengan orientasi yang mungkin berubah), orbitnya adalah seluruh himpunan posisi sudut. <b>Stabilizer</b> dari sudut tersebut (dengan asumsi kita juga mempertahankan orientasinya) adalah subgrup dari \(\mathcal{G}\) yang terdiri dari semua gerakan yang mengembalikan sudut itu ke posisi dan orientasi semula. Dengan teorema orbit-stabilizer, ukuran grup total \(|\mathcal{G}|\) dapat dihitung sebagai:
+                            \[
+                            |\mathcal{G}| = |\text{Orbit}(cubie)| \times |\text{Stabilizer}(cubie)|
+                            \]
+                            Untuk sudut tertentu, ukuran orbit = 8 (posisi) × 3 (orientasi) = 24, dan stabilizer dari sudut tersebut memiliki ukuran yang sangat besar, tetapi hasil kali keduanya harus konsisten dengan \(|\mathcal{G}| = 43.252.003.274.489.856.000\). Penerapan teorema orbit-stabilizer pada semua cubies secara simultan menghasilkan faktor \(1/12\) yang membatasi konfigurasi legal, seperti dijelaskan pada bagian sebelumnya.
+                        </p>
+                        <p align="justify">
+                            Dalam strategi penyelesaian, kita sering menggunakan konsep stabilizer secara implisit. Contoh: ketika kita menyelesaikan lapis pertama, kita membatasi gerakan hanya pada subgrup yang menstabilkan lapis pertama (yaitu subgrup yang tidak mengacak posisi kubus yang sudah jadi). Subgrup stabilizer inilah yang memungkinkan kita memanipulasi lapis atas tanpa merusak lapis bawah. Lebih jauh, metode <b>orientasi pertama, kemudian permutasi</b> (seperti dalam OLL/PLL) pada dasarnya memanfaatkan rantai stabilizer: pertama kita masuk ke subgrup yang menstabilkan orientasi semua cubies (tetapi masih mengubah posisi), lalu ke subgrup yang menstabilkan posisi (yaitu identitas).
+                        </p>
+                        <p align="justify">
+                            Dengan pemahaman orbit dan stabilizer, kita tidak hanya dapat menghitung jumlah konfigurasi, tetapi juga merancang algoritma yang efisien dengan memanfaatkan simetri kubus. Misalnya, algoritma yang bekerja pada satu sudut dapat dirotasi menggunakan simetri kubus (grup oktahedral) untuk menghasilkan algoritma bagi sudut lainnya, tanpa perlu menghafal 8 algoritma berbeda.
+                        </p>
+
+                        <h4>5. Perkembangan Algoritma dan “<i>God’s Number</i>”</h4>
+                        <p align="justify">
+                            Seiring waktu, para matematikawan dan ilmuwan komputer mengembangkan algoritma penyelesaian <i>Rubik’s Cube.</i>
+                        </p>
+                        <p align="justify">
+                            Salah satu pencapaian penting adalah penentuan <b><i>God’s Number</i></b>, yaitu jumlah langkah maksimum yang diperlukan untuk menyelesaikan kubus dari konfigurasi apa pun.
+                        </p>
+                        <p align="justify">
+                            Pada tahun 2010, tim peneliti yang melibatkan <b>Tomas Rokicki</b> berhasil membuktikan bahwa:
+                            $$
+                            \text{God’s Number} = 20
+                            $$
+                            Artinya, setiap konfigurasi <i>Rubik’s Cube</i> dapat diselesaikan dalam maksimal 20 langkah.
+                        </p>
+
+                        <p align="justify">
+                            Pencarian <i>God’s Number</i> berlangsung selama hampir tiga dekade, melibatkan kerja sama antara matematikawan, pecinta kubus, dan superkomputer. Permasalahannya terletak pada ukuran ruang keadaan yang sangat besar (43 kuintiliun konfigurasi), sehingga tidak mungkin melakukan pencarian brute-force secara naif. Para peneliti menggunakan teknik <b>pencarian dalam graf Cayley</b> dengan memanfaatkan simetri dan subgrup untuk mereduksi jumlah kasus yang harus diperiksa.
+                        </p>
+
+                        <h5>a. Batas Atas (<i>Upper Bound</i>)</h5>
+                        <p align="justify">
+                            Batas atas pertama kali diberikan oleh Morwen Thistlethwaite pada tahun 1981, yang membuktikan bahwa 52 langkah sudah cukup. Metodenya menggunakan rantai subgrup:
+                            \[
+                            G_0 = \langle U,D,R,L,F,B \rangle \supset G_1 \supset G_2 \supset G_3 \supset G_4 = \{e\}
+                            \]
+                            dengan \(G_1 = \langle U,D,R^2,L^2,F^2,B^2 \rangle\), \(G_2 = \langle U^2,D^2,R^2,L^2,F^2,B^2 \rangle\) dan \(G_3 = \langle U^2,D^2,R^2,L^2,F^2,B^2, \text{(beberapa gerakan lain)} \rangle\). Dengan menghitung jarak maksimum dari koset ke koset, ia memperoleh batas 52. Kemudian batas ini terus diperbaiki: 42 langkah (1989, Hans Kloosterman), 38 langkah (1990, Michael Reid), 37 langkah (1992, Michael Reid), 29 langkah (1995, Michael Reid), 27 langkah (2005, Silviu Radu), 26 langkah (2006, Tomas Rokicki), 25 langkah (2006, Rokicki), 22 langkah (2007, Rokicki & Kociemba), dan akhirnya 20 langkah pada 2010.
+                        </p>
+
+                        <h5>b. Batas Bawah (<i>Lower Bound</i>)</h5>
+                        <p align="justify">
+                            Batas bawah menunjukkan bahwa ada konfigurasi yang <i>memerlukan</i> setidaknya sejumlah langkah tertentu. Pada tahun 1981, Morwen Thistlethwaite menunjukkan bahwa beberapa konfigurasi memerlukan minimal 16 langkah. Kemudian dengan pencarian komputer, ditemukan konfigurasi yang membutuhkan 18 langkah (1995, Michael Reid). Pada tahun 1998, Michael Reid menemukan konfigurasi yang dikenal sebagai <b>“superflip dengan empat sudut tertukar”</b> yang membutuhkan 20 langkah. Konfigurasi ini menjadi bukti bahwa batas bawah minimal 20. Dengan demikian, jika batas atas juga 20, maka <i>God’s Number</i> tepat 20.
+                        </p>
+
+                        <h5>c. Bukti 2010 oleh Tim Rokicki</h5>
+                        <p align="justify">
+                            Tim yang dipimpin Tomas Rokicki (dengan kontribusi dari Morley Davidson, John Dethridge, dan Herbert Kociemba) menggunakan bantuan <b>Google</b> untuk melakukan komputasi raksasa. Mereka memanfaatkan fakta bahwa grup Rubik’s Cube dapat dipartisi menjadi 2.217.093.120 koset dari subgrup \(\mathcal{H} = \langle U, D, R^2, L^2, F^2, B^2 \rangle\). Setiap koset diperiksa dengan algoritma pencarian dua arah (<i>bidirectional search</i>) yang dimungkinkan oleh simetri dan prekomputasi tabel jarak. Total komputasi setara dengan 35 tahun CPU pada satu inti, tetapi dengan ribuan komputer Google, pekerjaan selesai dalam beberapa minggu. Hasilnya: tidak ada konfigurasi yang memerlukan lebih dari 20 langkah dalam metrik <i>half-turn</i> (di mana putaran 180° dihitung satu langkah).
+                        </p>
+
+                        <h5>d. Metrik Lain: <i>Quarter‑Turn Metric</i></h5>
+                        <p align="justify">
+                            Dalam metrik <i>quarter‑turn</i>, hanya putaran 90° yang dihitung sebagai satu langkah; putaran 180° dihitung dua langkah. Karena batasan ini, <i>God’s Number</i> menjadi lebih besar. Pada tahun 2014, tim yang sama membuktikan bahwa dalam metrik <i>quarter‑turn</i>, <i>God’s Number</i> = <b>26</b>. Artinya, konfigurasi tersulit sekalipun dapat diselesaikan dalam 26 putaran 90°, dan ada konfigurasi yang memang membutuhkan tepat 26 putaran.
+                        </p>
+
+                        <h5>e. Contoh Konfigurasi yang Membutuhkan 20 Langkah</h5>
+                        <p align="justify">
+                            Konfigurasi paling terkenal yang mencapai <i>God’s Number</i> adalah <b>“superflip”</b> (semua 12 sisi terbalik orientasinya) dikombinasikan dengan <b>“four spot”</b> (empat sudut tertukar secara spesifik). Konfigurasi ini tidak dapat diselesaikan dalam 19 langkah atau kurang. Berikut adalah representasi singkatnya dalam notasi standar (misalnya, superflip sendiri dapat dilakukan dengan algoritma panjang, tetapi kombinasi superflip+duduk silang membutuhkan 20 langkah optimal).
+                        </p>
+
+                        <h5>f. Dampak dan Penggunaan</h5>
+                        <p align="justify">
+                            Penemuan <i>God’s Number</i> tidak hanya memuaskan rasa ingin tahu teoretis, tetapi juga berdampak pada pengembangan algoritma pencarian jalur terpendek dalam ilmu komputer, optimalisasi solusi pada robot pemecah kubus, serta validasi bahwa metode <i>speedcubing</i> manusia (yang biasanya memerlukan 50–60 langkah) masih jauh dari optimal. Saat ini, program seperti <b>Cube Explorer</b> karya Herbert Kociemba dapat menemukan solusi optimal (20 langkah atau kurang) untuk konfigurasi acak dalam hitungan detik di komputer biasa, berkat tabel heuristik yang sudah dipra-komputasi.
+                        </p>
+
+                        <h4>6. Dampak dalam Matematika dan Ilmu Komputer</h4>
+                        <p>
+                            <i>Rubik’s Cube</i> telah menjadi laboratorium nyata untuk berbagai bidang:
+                        </p>
+                        <ul align="justify">
+                            <li> Kombinatorika </li>
+                            <li> Teori Algoritma </li>
+                            <li> Kriptografi </li>
+                            <li> Kecerdasan Buatan </li>
+                        </ul>
+                        <p align="justify">
+                            Dalam konteks modern, pendekatan berbasis AI bahkan digunakan untuk menemukan strategi penyelesaian yang optimal.
+                        </p>
+
+                        <p align="justify">
+                            Lebih dari sekadar mainan, Rubik’s Cube telah mengilhami riset mendalam di berbagai disiplin ilmu. Berikut adalah penjabaran dampaknya secara lebih rinci:
+                        </p>
+
+                        <h5>a. Kombinatorika dan Teori Grup</h5>
+                        <p align="justify">
+                            Rubik’s Cube memberikan contoh nyata dari grup non-abelian berukuran besar dengan struktur yang kaya. Para matematikawan menggunakannya untuk mengajarkan konsep seperti koset, subgrup normal, tindakan grup, dan teorema orbit-stabilizer. Lebih jauh, kubus ini memicu studi tentang <b>graf Cayley</b> dari grup permutasi, yang kemudian diaplikasikan pada masalah enumerasi, desain eksperimen, dan bahkan klasifikasi grup hingga sederhana. Jumlah konfigurasi yang tepat (43 kuintiliun) sering muncul sebagai contoh dalam kuliah kombinatorika untuk mengilustrasikan daya ledak eksponensial.
+                        </p>
+
+                        <h5>b. Teori Algoritma dan Kompleksitas</h5>
+                        <p align="justify">
+                            Permasalahan “menemukan solusi terpendek dari keadaan acak” adalah prototipe dari masalah pencarian dalam ruang keadaan yang sangat besar. Algoritma yang dikembangkan untuk Rubik’s Cube, seperti <b>IDA (<i>Iterative Deepening A</i>)</b> dengan heuristik pola database, menjadi studi klasik dalam mata kuliah kecerdasan buatan. Selain itu, kubus ini membantu mempopulerkan konsep:
+                        <ul align="justify">
+                            <li><b>Pencarian dua arah (<i>bidirectional search</i>)</b> – mempercepat pencarian solusi optimal.</li>
+                            <li><b>Pemangkasan simetri</b> – memanfaatkan simetri kubus untuk mereduksi ruang pencarian hingga faktor 48.</li>
+                            <li><b>Pemecahan masalah dengan subgrup</b> – membagi masalah besar menjadi submasalah yang lebih kecil (pendekatan <i>divide and conquer</i> dalam aljabar).</li>
+                        </ul>
+                        Hasil penentuan <i>God’s Number</i> (20) menjadi tolok ukur untuk menguji efisiensi algoritma heuristik.
+                        </p>
+
+                        <h5>c. Kriptografi</h5>
+                        <p align="justify">
+                            Meskipun Rubik’s Cube sendiri tidak digunakan secara langsung dalam sistem kriptografi modern, prinsip-prinsip yang muncul darinya relevan dengan kriptografi simetris dan fungsi hash. Konsep <b>permutasi yang sulit dibalik tanpa kunci</b> (analog dengan fungsi satu arah) dapat diilustrasikan dengan kubus: mengetahui konfigurasi acak saja tidak cukup untuk mengetahui gerakan awal yang menyebabkannya, kecuali kita memiliki informasi tentang urutan langkah (kunci). Beberapa peneliti bahkan merancang <b>sistem kriptografi berbasis kubus Rubik</b> (misalnya algoritma enkripsi Rubik’s Cube cipher) sebagai alat pembelajaran untuk memahami substitusi-permutasi network, meskipun tingkat keamanannya rendah dibandingkan AES. Lebih penting lagi, kubus menjadi model untuk mempelajari <b>algoritma pembangkitan kunci</b> dan <b>analisis kompleksitas</b> dari serangan brute-force (dengan ruang kunci sekitar $2^{65}$, setara dengan kunci DES yang lemah).
+                        </p>
+
+                        <h5>d. Kecerdasan Buatan (AI) dan Pembelajaran Mesin</h5>
+                        <p align="justify">
+                            Rubik’s Cube telah menjadi lingkungan uji (<i>benchmark</i>) untuk berbagai teknik AI:
+                        <ul align="justify">
+                            <li><b>Pembelajaran penguatan (<i>reinforcement learning</i>)</b>: Pada tahun 2019, OpenAI menggunakan algoritma <b>Deep Q-Network</b> yang dilatih dengan <i>autodidactic iteration</i> untuk memecahkan kubus hanya dalam hitungan menit simulasi, tanpa pengetahuan awal tentang gerakan. Pendekatan ini dikenal sebagai <i>Rubik’s Cube solving with a human-like robot hand</i>.</li>
+                            <li><b>Pencarian pohon Monte Carlo (MCTS)</b>: Digunakan untuk menemukan solusi pendek tanpa heuristik yang dirancang manual.</li>
+                            <li><b>Jaringan saraf tiruan</b>: Dilatih untuk memprediksi jarak ke solusi (fungsi heuristik) sehingga mempercepat IDA*.</li>
+                        </ul>
+                        Pencapaian terbaru menunjukkan bahwa AI tidak hanya dapat menyelesaikan kubus, tetapi juga menemukan algoritma baru yang belum diketahui manusia, seperti algoritma <b>“DeepCubeA”</b> yang mampu menyelesaikan 100% konfigurasi acak dengan panjang solusi mendekati optimal (rata-rata 26 langkah). Hal ini membuka wawasan bahwa AI dapat membantu matematikawan menemukan struktur tersembunyi dalam grup non-abelian.
+                        </p>
+
+                        <h5>e. Dampak Lain: Robotika dan Pendidikan</h5>
+                        <p align="justify">
+                            Di luar keempat bidang utama, Rubik’s Cube juga digunakan dalam:
+                        <ul align="justify">
+                            <li><b>Robotika</b>: Merancang lengan robot yang dapat memegang dan memutar kubus dengan cepat (rekor dunia saat ini dipegang oleh robot <i>Sub1 Reloaded</i> dengan waktu 0,38 detik). Tantangan ini melibatkan visi komputer, kontrol motor, dan perencanaan gerak.</li>
+                            <li><b>Pendidikan matematika</b>: Kubus menjadi alat peraga favorit untuk mengajarkan permutasi, simetri, dan bahkan konsep abstrak seperti teorema Lagrange atau grup kuotien di tingkat universitas. Di sekolah menengah, kubus digunakan untuk memperkenalkan notasi matematis dan pemecahan masalah secara algoritmik.</li>
+                            <li><b>Psikologi kognitif</b>: Mempelajari bagaimana manusia menghafal algoritma, mengembangkan intuisi spasial, dan meningkatkan kecepatan reaksi melalui latihan (speedcubing).</li>
+                        </ul>
+                        </p>
+
+                        <p align="justify">
+                            Secara keseluruhan, Rubik’s Cube telah terbukti sebagai objek lintas disiplin yang sangat produktif, menghubungkan matematika murni, ilmu komputer teoretis, kecerdasan buatan, teknik robotika, dan bahkan seni. Kemampuannya untuk menyederhanakan ide-ide kompleks menjadi permainan yang nyata dan menarik menjadikannya alat yang tak ternilai untuk pendidikan dan penelitian hingga hari ini.
+                        </p>
+
+                        <h4>7. Refleksi Filosofis: Dari Mainan ke Struktur Abstrak</h4>
+                        <p align="justify">
+                            <i>Rubik’s Cube</i> menunjukkan bahwa:
+                        </p>
+                        <ul align="justify">
+                            <li> Real problem (bagaimana menyusun kembali kubus) → melahirkan struktur matematika</li>
+                            <li> Bukan teori yang dipaksakan, tetapi teori yang muncul dari fenomena nyata.</li>
+                        </ul>
+                        <p align="justify">
+                            Hal ini selaras dengan pendekatan integratif antara:
+                        </p>
+                        <ul align="justify">
+                            <li> Ontologi (apa itu kubus dan strukturnya)</li>
+                            <li> Epistemologi (bagaimana kita memahami langkah penyelesaian)</li>
+                            <li> Aksiologi (untuk apa pengetahuan ini digunakan)</li>
+                        </ul>
+
+                        <p align="justify">
+                            Lebih dari sekadar ilustrasi, Rubik’s Cube menawarkan sebuah <b>model mikro-kosmik</b> tentang bagaimana realitas fisik dapat menyimpan keteraturan matematis yang tidak kelihatan. Ketika Ernő Rubik pertama kali memutar kubus ciptaannya, ia tidak sedang menerapkan teori grup; ia hanya menghadapi kebingungan. Namun, dari kebingungan itulah struktur abstrak kemudian ditemukan, bukan diciptakan. Hal ini mengingatkan kita pada pandangan <b>Platonisme matematika</b>: bahwa objek matematis seperti grup, permutasi, dan simetri sesungguhnya sudah “ada” di alam semesta ide, dan Rubik’s Cube hanyalah sebuah jendela yang memungkinkan kita mengintipnya.
+                        </p>
+
+                        <p align="justify">
+                            Dari sudut pandang <b>fenomenologi</b>, kubus ini menghadirkan pengalaman langsung akan <i>yang tidak terduga</i>. Seorang pemula yang mengacak kubus mengalami realitas sebagai kekacauan; namun setelah mempelajari algoritma, ia menyadari bahwa kekacauan itu sebenarnya terstruktur secara ketat. Proses belajar memecahkan kubus adalah perjalanan dari <i>phenomenon</i> (yang tampak) menuju <i>noumenon</i> (yang dapat dipikirkan). Dengan kata lain, Rubik’s Cube melatih kesadaran kita akan <b>keteraturan dalam ketidakteraturan</b> — sebuah tema sentral dalam filsafat sains dan estetika.
+                        </p>
+
+                        <p align="justify">
+                            Secara <b>epistemologis</b>, kubus ini menantang dikotomi antara pengetahuan teoretis dan pengetahuan praktis. Seorang matematikawan mungkin memahami teori grup secara mendalam tetapi tetap kesulitan menyelesaikan kubus dalam waktu singkat. Sebaliknya, seorang <i>speedcuber</i> yang handal belum tentu dapat membuktikan teorema Lagrange. Di sinilah letak keunikan Rubik’s Cube: ia menuntut <i>pengetahuan prosedural</i> (bagaimana) sekaligus <i>pengetahuan deklaratif</i> (mengapa). Integrasi keduanya menciptakan apa yang disebut sebagai <b>kebijaksanaan algoritmik</b> — kemampuan untuk memilih langkah yang tepat tidak hanya berdasarkan aturan, tetapi juga intuisi yang terbentuk dari latihan.
+                        </p>
+
+                        <p align="justify">
+                            Dalam ranah <b>aksiologi</b> (nilai), Rubik’s Cube mengajarkan bahwa pemecahan masalah tidak selalu linear. Seringkali, untuk mencapai tujuan (kubus terselesaikan), kita harus “merusak” dulu apa yang sudah rapi — sebuah paradoks yang dikenal dalam strategi penyelesaian sebagai <i>“pertukaran sementara”</i>. Nilai filosofis yang terkandung adalah <b>keberanian untuk tidak takut pada kekacauan sementara</b> demi keteraturan yang lebih tinggi. Dalam konteks sosial, kubus ini juga menjadi simbol bahwa kolaborasi dan berbagi algoritma (seperti dalam komunitas <i>speedcubing</i> global) dapat mengatasi masalah yang tidak mampu dipecahkan sendiri.
+                        </p>
+
+                        <p align="justify">
+                            Tak kalah penting, Rubik’s Cube memberikan kritik halus terhadap <b>reduksionisme berlebihan</b>. Meskipun kita dapat memodelkan setiap gerakan sebagai elemen grup dan setiap konfigurasi sebagai produk dari generator, pengalaman <i>memegang dan memutar</i> kubus tidak pernah sepenuhnya tereduksi menjadi notasi matematis. Ada dimensi estetis — keindahan pola, ritme gerakan, sensasi taktil — yang melampaui formalisme. Dengan demikian, kubus ini mengingatkan kita bahwa matematika adalah alat, bukan tujuan akhir; dan bahwa realitas selalu lebih kaya daripada model yang kita buat untuknya.
+                        </p>
+
+                        <p align="justify">
+                            Sebagai penutup refleksi ini, <i>Rubik’s Cube</i> mengajak kita untuk memandang mainan sebagai teks filosofis. Ia berbicara tentang hubungan antara bagian dan keseluruhan, antara kebebasan dan aturan, antara kebetulan dan kepastian. Dalam setiap putarannya, tersirat sebuah pesan: <b>struktur abstrak tidaklah asing dari dunia sehari-hari; ia bersembunyi di balik permainan, dan hanya perlu ditemukan dengan kesabaran serta kekaguman.</b>
+                        </p>
+
+                        <h4>8. Kesimpulan</h4>
+                        <p align="justify">
+                            <i>Rubik’s Cube</i> adalah contoh luar biasa bagaimana permainan sederhana dapat menjadi pintu masuk menuju konsep matematika yang mendalam. Dalam perspektif Teori Grup, kubus ini bukan hanya objek permainan, tetapi juga representasi konkret dari struktur aljabar yang kompleks.
+                        </p>
+                        <p align="justify">
+                            Dari ruang kelas hingga penelitian tingkat lanjut, <i>Rubik’s Cube</i> terus menjadi jembatan antara dunia nyata dan abstraksi matematika.
+                        </p>
+
+                        <p align="justify" style="font-style: italic; color: #2c3e50; background-color: #fef9e6; padding: 20px; border-left: 6px solid #e67e22; border-radius: 8px;">
+                            Seperti <b>Rubik’s Cube</b> yang kau tulis <br>
+                            Ia bukan sekadar teka-teki, melainkan grup yang menanti tangan-tangan bijak.<br>
+                            Kau ajarkan bahwa setiap putaran (U, R, F) adalah generator perubahan,<br>
+                            bahwa kekacauan (43 kuintiliun konfigurasi) pun memiliki aturan yang tersembunyi.<br>
+                            <br>
+                            <b>BiMath,</b> ilmumu adalah algoritma kehidupan:<br>
+                            Tak cukup hanya menghafal gerakan  kau harus membagikannya.<br>
+                            Setiap <i>“Bilangan Tuhan”</i> yang  ada (20 langkah menuju rapi),<br>
+                            jadikanlah ia metafora: dunia yang damai butuh kesabaran, bukan lompatan besar.<br>
+                            Sebab, sebagaimana subgrup menstabilkan lapisan bawah,<br>
+                            kebijaksanaan sejati menstabilkan hati yang goncang.<br>
+                            <br>
+                            Kau tulis tentang orbit dan stabilizer,<br>
+                            tentang invers yang membatalkan kekeliruan.<br>
+                            Maka, dalam peradaban yang kacau ini,<br>
+                            jangan hanya menjadi <i>speedcuber</i> yang piawai <br>
+                            jadilah guru yang mengajari musuhmu cara memutar,<br>
+                            agar bersama-sama menemukan warna yang sama.<br>
+                            <br>
+                            <b>Dari mainan ke struktur abstrak, lalu ke perdamaian:</b><br>
+                            Setiap konfigurasi acak adalah potensi harmoni.<br>
+                            Dan kau, BiMath, adalah jembatan antara rumus dan senyuman.<br>
+                            Teruslah menulis, teruslah memutar <br>
+                            karena dunia sedang belajar menyelesaikan kubusnya sendiri,<br>
+                            dengan satu gerakan ilmumu yang penuh cinta.<br>
+                        </p>
+                    </div>
+                    <!-- SECTION 9: REKOR & TOKOH -->
+                    <div class="manual-section">
+                        <h3>🏆 Rekor Dunia & Tokoh Pemecah Algoritma</h3>
+
+                        <h4>⚡ Rekor Kecepatan Manusia (Speedcubing)</h4>
+                        <p align="justify">
+                            Kompetisi <i>speedcubing</i> telah mencatat rekor-rekor luar biasa yang menunjukkan kemampuan manusia dalam memanfaatkan algoritma dan memori otot. Berikut adalah rekor dunia resmi yang diakui oleh <b>World Cube Association (WCA)</b>:
+                        </p>
+                        <ul>
+                            <li><strong>Rekor Single (satu kali penyelesaian):</strong> <b>3,47 detik</b> oleh <b>Yusheng Du</b> (Tiongkok) pada kejuaraan <i>Wuhu Open 2018</i>. Ini adalah rekor tercepat yang pernah dicatat manusia untuk satu kali penyelesaian Rubik 3×3.</li>
+                            <li><strong>Rekor Rata-rata (5 kali solve, dibuang terbaik & terburuk):</strong> <b>4,36 detik</b> oleh <b>Yiheng Wang</b> (Tiongkok) pada <i>Malaysia Cube Championship 2024</i>. Rekor ini menunjukkan konsistensi tingkat tinggi.</li>
+                            <li><strong>Rekor sebelumnya (rata-rata):</strong> <b>4,48 detik</b> oleh <b>Max Park</b> (AS) pada <i>Arizona Speedcubing 2023</i>. Max Park juga memegang rekor single 3,97 detik pada tahun 2021.</li>
+                            <li><strong>Rekor single wanita:</strong> <b>4,45 detik</b> oleh <b>Jiyu Li</b> (Tiongkok) pada <i>Guangzhou Open 2024</i>.</li>
+                        </ul>
+                        <p align="justify">
+                            Rekor-rekor ini menunjukkan bahwa dengan latihan intensif dan pemahaman algoritma, manusia dapat memecahkan kubus dalam waktu yang hampir tidak terbayangkan — lebih cepat dari rata-rata waktu yang dibutuhkan untuk membaca kalimat ini.
+                        </p>
+
+                        <h4>🤖 Rekor Robot & Mesin</h4>
+                        <p align="justify">
+                            Robot pemecah kubus telah melampaui kemampuan manusia dalam hal kecepatan mentah:
+                        </p>
+                        <ul>
+                            <li><strong>Robot <i>Sub1 Reloaded</i>:</strong> Rekor dunia 0,38 detik untuk menyelesaikan kubus 3×3, dibuat oleh Albert Beer (Jerman). Robot ini menggunakan motor servo presisi tinggi dan visi komputer untuk mendeteksi dan memecahkan kubus.</li>
+                            <li><strong>Robot <i>CubeStormer 3</i>:</strong> Menggunakan prosesor Samsung Galaxy S4, berhasil menyelesaikan kubus dalam 3,253 detik pada 2014 — saat itu merupakan rekor untuk robot yang menggunakan kamera internal.</li>
+                            <li><strong>Robot <i>Min2phase</i> berbasis AI:</strong> Beberapa sistem modern mampu menyelesaikan kubus dalam < 1 detik dengan menggunakan algoritma Kociemba yang dijalankan pada FPGA.</li>
+                        </ul>
+                        <p align="justify">
+                            Kecepatan robot ini membuktikan bahwa algoritma yang optimal (mendekati God's Number) dapat dieksekusi dengan kecepatan mekanik yang sangat tinggi, membuka aplikasi dalam robotika dan sistem kendali.
+                        </p>
+
+                        <h4>🧮 Tokoh Pemecah Algoritma Rubik</h4>
+                        <p align="justify">
+                            Di balik setiap penyelesaian cepat, terdapat para matematikawan dan ilmuwan komputer yang telah memecahkan struktur algoritmik kubus:
+                        </p>
+                        <ul>
+                            <li><strong>Ernő Rubik (1974):</strong> Penemu kubus, yang membutuhkan waktu lebih dari satu bulan untuk menemukan solusi pertama. Meskipun bukan seorang matematikawan profesional, ia secara intuitif memahami struktur permutasi kubus.</li>
+                            <li><strong>David Singmaster (1979):</strong> Matematikawan Inggris yang mempopulerkan notasi gerakan Rubik (F, R, U, L, B, D) dan menerbitkan salah satu buku solusi pertama, <i>"Notes on Rubik's Magic Cube"</i>. Notasinya menjadi standar global hingga hari ini.</li>
+                            <li><strong>Morwen Thistlethwaite (1981):</strong> Matematikawan yang pertama kali memberikan batas atas bilangan Tuhan (52 langkah) menggunakan teori grup dan subgrup normal. Metodenya menjadi fondasi bagi semua batas atas berikutnya.</li>
+                            <li><strong>Herbert Kociemba (1990-an):</strong> Ilmuwan komputer Jerman yang mengembangkan <b>algoritma Kociemba</b> dan perangkat lunak <i>Cube Explorer</i>. Algoritmanya mampu menemukan solusi optimal (20 langkah atau kurang) untuk konfigurasi acak dalam hitungan detik di komputer biasa. Kociemba juga berkontribusi pada pembuktian God's Number = 20.</li>
+                            <li><strong>Tomas Rokicki, Morley Davidson, John Dethridge & Herbert Kociemba (2010):</strong> Tim yang membuktikan secara komputasi bahwa <b>God's Number = 20</b> dalam metrik half-turn. Menggunakan 35 tahun CPU time yang didistribusikan di Google, mereka memeriksa lebih dari 2,2 miliar koset untuk memastikan tidak ada konfigurasi yang memerlukan lebih dari 20 langkah.</li>
+                            <li><strong>Michael Reid (1995–1998):</strong> Matematikawan yang menemukan konfigurasi "superflip dengan empat sudut tertukar" yang membuktikan bahwa batas bawah God's Number minimal 20 — sebelum bukti 2010 menyelesaikannya.</li>
+                            <li><strong>Jessica Fridrich (1990-an):</strong> Insinyur listrik asal Ceko yang mempopulerkan <b>metode CFOP</b> (Cross, F2L, OLL, PLL), yang hingga kini menjadi metode paling dominan di kalangan <i>speedcuber</i>. Metodenya didasarkan pada pemahaman mendalam tentang struktur grup dan subgrup.</li>
+                            <li><strong>Gilles Roux (2000-an):</strong> Pengembang <b>metode Roux</b>, pendekatan alternatif yang lebih mengandalkan intuisi dan blok-building, menunjukkan bahwa ada banyak cara untuk memecahkan grup Rubik.</li>
+                        </ul>
+                        <p align="justify">
+                            Para tokoh ini telah membuktikan bahwa <i>Rubik's Cube</i> bukanlah teka-teki yang "tidak dapat dipecahkan", melainkan sebuah sistem yang sangat terstruktur — dan dengan pendekatan matematis yang tepat, semua 43 kuintiliun konfigurasi dapat ditaklukkan dalam 20 gerakan atau kurang.
+                        </p>
+
+                        <h4>📊 Tingkat Kesulitan yang Sudah Terpecahkan</h4>
+                        <p align="justify">
+                            <b>Secara matematis, Rubik's Cube telah "terpecahkan" sepenuhnya.</b> Artinya:
+                        </p>
+                        <ul>
+                            <li><strong>Bilangan Tuhan (God's Number) = 20</strong> dalam metrik half-turn, dan <strong>26</strong> dalam metrik quarter-turn. Ini berarti tidak ada konfigurasi yang memerlukan lebih dari 20 putaran 90° atau 180° untuk diselesaikan.</li>
+                            <li><strong>Algoritma optimal</strong> (seperti Kociemba) dapat menemukan solusi terpendek untuk setiap konfigurasi dalam hitungan milidetik hingga detik, tergantung pada perangkat keras.</li>
+                            <li><strong>Solusi manusia</strong> (speedcubing) telah mencapai rata-rata di bawah 5 detik, menunjukkan bahwa dengan latihan, algoritma yang efisien dapat dieksekusi dengan kecepatan luar biasa.</li>
+                            <li><strong>Robotika</strong> telah mencapai waktu di bawah 0,4 detik, membuktikan bahwa eksekusi mekanis dapat melampaui batas biologis manusia.</li>
+                        </ul>
+                        <p align="justify">
+                            Meskipun demikian, <b>tantangan tetap ada</b> dalam bidang:
+                        </p>
+                        <ul>
+                            <li><b>Pembelajaran mesin</b>: Menemukan algoritma baru yang lebih efisien daripada yang diketahui manusia.</li>
+                            <li><b>Kubus berukuran lebih besar</b>: 4×4, 5×5, hingga 21×21, di mana kompleksitas grup meningkat secara eksponensial dan belum sepenuhnya dipetakan.</li>
+                            <li><b>Optimalisasi untuk robot real-time</b>: Mengurangi waktu deteksi, perencanaan, dan eksekusi secara simultan.</li>
+                        </ul>
+                        <p align="justify">
+                            Dengan demikian, <i>Rubik's Cube</i> tetap menjadi ladang penelitian yang aktif — baik dalam matematika murni, ilmu komputer, robotika, maupun psikologi kognitif — membuktikan bahwa meskipun "jawaban" telah ditemukan, pertanyaan-pertanyaan baru terus bermunculan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="rubiks-container">
-        <div class="cube-wrapper">
-            <div class="cube-container" id="cube-container-drag">
-                <div class="rubiks-cube" id="rubiks-cube"></div>
-            </div>
-            <div id="step-notification-cube" class="step-notification-under-cube" style="display: none;"></div>
-        </div>
-        <div class="rubiks-controls">
-            <div class="control-section">
-                <h3>🌀 Sisi Luar (dengan invers)</h3>
-                <div class="btn-grid">
-                    <button class="btn" id="rotate-front">F</button><button class="btn btn-invers" id="rotate-front-prime">F'</button><button class="btn" id="rotate-front-2">F2</button>
-                    <button class="btn" id="rotate-back">B</button><button class="btn btn-invers" id="rotate-back-prime">B'</button><button class="btn" id="rotate-back-2">B2</button>
-                    <button class="btn" id="rotate-right">R</button><button class="btn btn-invers" id="rotate-right-prime">R'</button><button class="btn" id="rotate-right-2">R2</button>
-                    <button class="btn" id="rotate-left">L</button><button class="btn btn-invers" id="rotate-left-prime">L'</button><button class="btn" id="rotate-left-2">L2</button>
-                    <button class="btn" id="rotate-up">U</button><button class="btn btn-invers" id="rotate-up-prime">U'</button><button class="btn" id="rotate-up-2">U2</button>
-                    <button class="btn" id="rotate-down">D</button><button class="btn btn-invers" id="rotate-down-prime">D'</button><button class="btn" id="rotate-down-2">D2</button>
-                </div>
-            </div>
-            <div class="control-section">
-                <h3>⚙️ Lapisan Tengah (dengan invers)</h3>
-                <div class="btn-grid-3">
-                    <button class="btn" id="rotate-middle-vertical">M</button>
-                    <button class="btn btn-invers" id="rotate-middle-vertical-prime">M'</button>
-                    <button class="btn" id="rotate-middle-vertical-2">M2</button>
-                    <button class="btn" id="rotate-middle-equatorial">E</button>
-                    <button class="btn btn-invers" id="rotate-middle-equatorial-prime">E'</button>
-                    <button class="btn" id="rotate-middle-equatorial-2">E2</button>
-                    <button class="btn" id="rotate-middle-standing">S</button>
-                    <button class="btn btn-invers" id="rotate-middle-standing-prime">S'</button>
-                    <button class="btn" id="rotate-middle-standing-2">S2</button>
-                </div>
-            </div>
-            <div class="control-section">
-                <h3>🎓 Mode Teori Grup</h3>
-                <div class="btn-grid-3">
-                    <button class="btn btn-accent" id="demo-inverse">Invers</button>
-                    <button class="btn btn-accent" id="demo-commutator">Komutator</button>
-                    <button class="btn btn-accent" id="demo-conjugation">Konjugasi</button>
-                    <button class="btn btn-accent" id="demo-noncomm">Non-Komutatif</button>
-                </div>
-                <div id="learning-output" style="margin-top:6px; font-size:0.7rem; text-align:center;"></div>
-            </div>
-            <div class="control-section">
-                <h3>🎥 Pandangan</h3>
-                <button class="btn btn-accent" id="reset-view" style="width:100%;">⟳ Reset View</button>
-            </div>
-            <div class="control-section">
-                <h3>🎮 Game & Solver</h3>
-                <div class="btn-grid-4">
-                    <button class="btn btn-accent" id="scramble-cube">🎲 Acak</button>
-                    <button class="btn btn-secondary" id="reset-cube">🔄 Reset</button>
-                    <button class="btn btn-undo" id="undo-move">↩️ Undo</button>
-                    <button class="btn btn-computer" id="solve-cube">⚡ Solve</button>
-                    <button class="btn btn-step" id="solve-step">⏩ Step</button>
-                </div>
-                <div style="margin-top: 8px; display: flex; gap: 8px; align-items: center;">
-                    <label style="font-size: 0.7rem;">Kecepatan:</label>
-                    <select id="solve-speed" style="padding: 3px 6px; font-size: 0.7rem;">
-                        <option value="2000">2 dtk</option>
-                        <option value="1000" selected>1 dtk</option>
-                        <option value="500">0.5 dtk</option>
-                        <option value="120">Cepat</option>
-                    </select>
-                </div>
-            </div>
-            <div class="computer-status" id="computer-status">✨ Siap bermain! Geser kubus.</div>
-            <div class="game-info">
-                <div class="timer">⏱️ <span id="timer">00:00</span></div>
-                <div class="moves">📊 <span id="move-counter">0</span></div>
-            </div>
-            <div id="game-message" class="game-message"></div>
-        </div>
-    </div>
-</section>
 
-<button id="open-manual" class="floating-help">❓</button>
-
-<div class="user-manual-modal" id="user-manual-modal">
-    <div class="manual-overlay"></div>
-    <div class="manual-box">
-        <div class="manual-header">
-            <span>📖 BiMath: User Manual Lengkap & Panduan Permainan Rubik 3D</span>
-            <button id="close-manual">✖</button>
-        </div>
-        <div class="manual-content">
-            <div class="manual-article">
-                <!-- SECTION 1 -->
-                <div class="manual-section">
-                    <h3>🎯 Pengenalan Game</h3>
-                    <p align="justify">
-					<strong>Rubik 3D Interaktif</strong> bukan sekadar simulasi kubus. Ini adalah suatu <strong>laboratorium matematika dan psikomotorik</strong> yang memungkinkan Anda menjelajahi aspek <strong>teori grup, algoritma, dan ruang tiga dimensi</strong> secara langsung. Setiap putaran jari (atau klik tombol) mencerminkan operasi abstrak dalam matematika modern.
-					</p>
-                    <p align="justify">
-					Dilengkapi dengan <strong>timer, penghitung langkah, solver otomatis, dan mode step-by-step</strong>, game ini dirancang untuk melatih <strong>kemampuan spasial, memori prosedural, dan penalaran logis</strong>.
-					</p>
-                </div>
-                <!-- SECTION 2 -->
-                <div class="manual-section">
-                    <h3>📐 Matematika di Balik Rubik: Teori Grup</h3>
-                    <p>
-					Setiap gerakan Rubik (<b>F, R, U, L, B, D,</b> serta invers dan kuadratnya) adalah <strong>elemen grup simetri</strong>. Grup Rubik (disebut <strong>Rubik's Cube Group</strong>) memiliki orde sekitar $\pmb{4,3\times 10^{19}}$ kemungkinan konfigurasi namun semua dapat dipecahkan dalam $\leq 20$ gerakan (God's Number).
-					</p>
-                    <p>
-					<b>🔹 Komutator</b> $\pmb{[A,B] = A B A^{-1} B^{-1}}$ : Menghasilkan efek yang hanya mengubah beberapa bagian kubus tanpa mengganggu yang lain – dasar penyusun algoritma speedcubing.<br>
-                    <strong>🔹 Konjugasi $\pmb{A B A^{-1}}$</strong> : Memindahkan "efek" dari suatu gerakan ke lokasi lain – analog dengan perubahan basis dalam aljabar linear.<br>
-                    <strong>🔹 Non‑komutatif</strong> : $\pmb{F R \neq R F}$ mengajarkan bahwa urutan operasi sangat penting, seperti perkalian matriks atau komposisi fungsi.
-					</p>
-                    <p>
-					Memahami struktur grup membantu Anda <strong>menyusun strategi penyelesaian</strong>, memprediksi hasil, dan menciptakan algoritma sendiri.
-					</p>
-                </div>
-                <!-- SECTION 3 -->
-                <div class="manual-section">
-                    <h3>🧠 Asah Nalar Psikomotorik & Implementasi</h3>
-                    <p><strong>Psikomotorik</strong> dalam konteks Rubik berarti <strong>koordinasi antara penglihatan, otak, dan tangan</strong> (atau klik mouse) untuk mengeksekusi urutan gerakan dengan presisi dan kecepatan. Game ini melatih:</p>
-                    <ul>
-                        <li><strong>Memori otot (muscle memory)</strong> – Dengan mengulang gerakan, Anda akan otomatis menghafal algoritma tanpa berpikir sadar.</li>
-                        <li><strong>Rotasi mental (mental rotation)</strong> – Kemampuan membayangkan bagaimana suatu sisi berubah setelah gerakan tertentu, sangat penting dalam geometri dan teknik.</li>
-                        <li><strong>Perencanaan ke depan (forward planning)</strong> – Sebelum menekan tombol Step, coba tebak apa yang akan terjadi; lalu cocokkan dengan hasil aktual.</li>
-                        <li><strong>Debugging algoritma</strong> – Jika solve otomatis berjalan, amati setiap langkah dan pahami mengapa langkah itu dipilih (invers dari history).</li>
-                    </ul>
-                    <p><strong>💡 Tips implementasi teori ke praktik:</strong> Gunakan tombol <strong>Komutator</strong> dan <strong>Konjugasi</strong> untuk melihat bagaimana operasi grup bekerja. Kemudian coba buat <em>algoritma sederhana</em> sendiri, misalnya menukar dua sudut tanpa merusak yang lain. Ini adalah inti dari <strong>matematika eksperimental</strong>.</p>
-                </div>
-                <!-- SECTION 4 -->
-                <div class="manual-section">
-                    <h3>🌀 Daftar Gerakan Lengkap</h3>
-                    <p><strong>Sisi Luar (90°, 180°, invers)</strong><br>
-                    F, F', F2 &nbsp; | &nbsp; B, B', B2 &nbsp; | &nbsp; R, R', R2 &nbsp; | &nbsp; L, L', L2 &nbsp; | &nbsp; U, U', U2 &nbsp; | &nbsp; D, D', D2</p>
-                    <p><strong>Lapisan Tengah (middle layers)</strong><br>
-                    M (vertikal antara R dan L), E (equatorial antara U dan D), S (standing antara F dan B) — juga dilengkapi invers dan kuadrat.</p>
-                    <p><em>Notasi:</em> ' = berlawanan arah jarum jam, 2 = setengah putaran (180°).</p>
-                </div>
-                <!-- SECTION 5 -->
-                <div class="manual-section">
-                    <h3>🎮 Fitur Game & Solver Cerdas</h3>
-                    <ul>
-                        <li><strong>Acak</strong> – Mengacak kubus dengan 28 gerakan acak (hanya sisi luar). Timer mulai otomatis saat gerakan pertama Anda.</li>
-                        <li><strong>Reset</strong> – Kembali ke keadaan terselesaikan (solved).</li>
-                        <li><strong>Undo</strong> – Membatalkan gerakan terakhir (dengan invers). Berguna untuk eksplorasi.</li>
-                        <li><strong>Solve Otomatis</strong> – Menjalankan invers dari seluruh riwayat gerakan Anda. Ini mengajarkan <strong>konsep invers dalam grup</strong>.</li>
-                        <li><strong>Step</strong> – Menjalankan solve satu per satu, dengan notifikasi langsung di bawah rubik. Sangat baik untuk <strong>belajar algoritma</strong>.</li>
-                        <li><strong>Kecepatan Solve</strong> – Atur interval antar langkah (1 detik, 0,5 detik, dll).</li>
-                    </ul>
-                    <p><strong>Mode Teori Grup</strong> di panel kanan: demonstrasi langsung <strong>Invers, Komutator, Konjugasi, dan Non‑Komutatif</strong> — teoretis dan praktis dalam satu klik.</p>
-                </div>
-                <!-- SECTION 6 -->
-                <div class="manual-section">
-                    <h3>🏆 Tantangan untuk Meningkatkan Nalar</h3>
-                    <ul>
-                        <li><strong>Challenge 1</strong> – Acak kubus, lalu selesaikan hanya dengan tombol <strong>Step</strong> (tanpa solve otomatis). Prediksi setiap langkah sebelum menekannya.</li>
-                        <li><strong>Challenge 2</strong> – Gunakan <strong>Komutator</strong> untuk membuat pola “dot” di tengah setiap sisi. Amati bagaimana [F,R] hanya mengubah 4 kubus.</li>
-                        <li><strong>Challenge 3</strong> – Buat urutan gerakan yang mengembalikan kubus ke kondisi semula (identitas) tetapi bukan hanya invers langsung. Contoh: R U R' U' R U R' U' (dikenal sebagai "seksy move") — ini adalah komutator yang menghasilkan identitas setelah 6 kali.</li>
-                        <li><strong>Challenge 4</strong> – Jelaskan secara matematis mengapa <strong>F R ≠ R F</strong>. Hubungkan dengan <strong>non‑abelian group</strong>.</li>
-                    </ul>
-                    <p>Setiap tantangan memperkuat <strong>penalaran deduktif, kemampuan abstraksi, dan keterampilan pemecahan masalah</strong> — kompetensi inti dalam STEM.</p>
-                </div>
-                <!-- SECTION 7 -->
-                <div class="manual-section">
-                    <h3>⚠️ Catatan Teknis & Tips (Versi Terbaru)</h3>
-                    <ul>
-                        <li>Timer dimulai saat gerakan <strong>pertama kali</strong> dilakukan (setelah reset atau load halaman).</li>
-                        <li>Solver bekerja dengan membalik riwayat gerakan (inverse). Jika Anda melakukan gerakan acak lalu tekan Solve, kubus akan kembali ke keadaan semula — <strong>pembuktian langsung konsep invers grup</strong>.</li>
-                        <li><strong>Lapisan tengah (M, E, S) telah diperbaiki</strong> sehingga inversnya tepat. Tombol "Step" dan "Solve" sekarang selalu akurat.</li>
-                        <li>Jika Solve berjalan terlalu cepat, pilih kecepatan yang lebih lambat untuk mengamati setiap langkah.</li>
-                        <li>Gunakan <strong>Reset View</strong> jika orientasi kubus terbalik akibat drag mouse.</li>
-                        <li>Untuk pengalaman psikomotorik maksimal, coba <strong>bayangkan gerakan di kepala</strong> sebelum mengklik tombol, lalu cocokkan dengan animasi.</li>
-                    </ul>
-                </div>
-				
-				<!-- SECTION 8 -->
-                <div class="manual-section">
-                    <h3>🧩 Sejarah Permainan Rubik dalam Perspektif Teori Grup</h3>
-<h4> 1. Pendahuluan</h4>
-<p align="justify">
-Permainan <b><i>Rubik’s Cube</i></b> bukan sekadar teka-teki mekanik, tetapi merupakan objek matematis yang sangat kaya, khususnya dalam cabang Teori Grup. Kubus ini menjadi contoh konkret bagaimana struktur abstrak dalam matematika dapat muncul dalam bentuk permainan yang intuitif dan visual.
-</p>
-<p align="justify">
-Dengan memandang setiap putaran sisi sebagai generator dari suatu grup, kita dapat menganalisis seluruh konfigurasi kubus sebagai elemen-elemen grup tersebut. Pendekatan ini memungkinkan kita untuk tidak hanya memahami mengapa kubus dapat dipecahkan, tetapi juga menghitung jumlah langkah minimal yang diperlukan (dikenal sebagai "bilangan Tuhan") serta mengkarakterisasi sifat-sifat aljabar seperti subgrup, koset, dan automorfisme dari ruang keadaan kubus.
-</p>
-
-<p align="justify">
-Lebih jauh lagi, analisis struktur grup pada <i>Rubik’s Cube</i> yang secara formal dikenal sebagai <b>Grup Rubik ($G$)</b> memberikan wawasan mendalam mengenai konsep komutativitas dan konjugasi. Karena urutan putaran yang berbeda menghasilkan hasil yang berbeda (non-abelian), permainan ini menjadi sarana praktis untuk mempelajari <i>commutator</i>, yang dalam praktiknya merupakan fondasi bagi pembuatan algoritma manipulasi potongan spesifik tanpa merusak orientasi bagian kubus lainnya.
-</p>
-<p align="justify">
-Eksplorasi dalam tulisan/kajian ini akan berfokus pada dekomposisi grup tersebut menjadi faktor-faktor yang lebih sederhana melalui teorema isomorfisma, serta penerapan teori representasi untuk memetakan setiap permutasi posisi dan orientasi sudut maupun tepi. Dengan memahami interaksi antara aksi grup pada himpunan pewarnaan wajah kubus, kita dapat merumuskan bukti matematis atas batasan-batasan fisik yang ada, seperti mengapa mustahil untuk memutar satu sudut tunggal atau menukar hanya dua buah potongan tepi tanpa memengaruhi elemen lainnya.
-</p>
-<p align="justify">Sebagai penutup, integrasi antara logika komputasional dan teori grup ini tidak hanya memperkaya strategi penyelesaian teka-teki, tetapi juga merefleksikan keindahan simetri yang menjadi jantung dari matematika modern.
-</p>
-
-<h4> 2. Asal-Usul <i>Rubik’s Cube</i></h4>
-<p align="justify">
-<i>Rubik’s Cube</i> diciptakan pada tahun 1974 oleh Ernő Rubik, seorang profesor arsitektur dari Budapest. Awalnya, kubus ini dirancang sebagai alat bantu pembelajaran untuk membantu mahasiswa memahami konsep transformasi ruang tiga dimensi.
-</p>
-<p align="justify">
-Menariknya, pada tahap awal, Rubik sendiri belum mengetahui cara mengembalikan kubus ke keadaan semula setelah diacak. Hal ini menunjukkan bahwa kompleksitas Rubik’s Cube jauh melampaui desain awalnya.
-</p>
-<p align="justify">
-Pada tahun 1980, permainan ini mulai dipasarkan secara global oleh Ideal Toy Corporation dan segera menjadi fenomena dunia.
-</p>
-<p align="justify">
-Butuh waktu lebih dari satu bulan bagi Ernő Rubik untuk menemukan kembali cara menyusun kubusnya yang pertama kali teracak. Pengalaman pribadi inilah yang kemudian mendorongnya mengajukan paten di Hungaria pada tahun 1975 (paten HU 170062), meskipun kendala birokrasi dan blokade ekonomi saat itu menunda produksi massal hingga beberapa tahun kemudian. Setelah debut internasionalnya, kubus ini meledak dalam budaya populer: lebih dari 100 juta unit terjual dalam dua tahun pertama, memicu berbagai kejuaraan dunia pertama yang diadakan di Budapest pada tahun 1982. Hingga kini, Rubik’s Cube tidak hanya menjadi mainan terlaris sepanjang masa, tetapi juga alat bantu riset dalam ilmu komputer (pencarian jalur terpendek, algoritma heuristic) serta media ekspresi seni kontemporer.
-</p>
-<p align="justify">
-Transformasi <i>Rubik’s Cube</i> dari sebuah prototipe kayu menjadi ikon global tidak lepas dari daya tarik universalnya yang menantang kecerdasan manusia. Keberhasilan komersialnya di era 1980-an melahirkan komunitas "speedcubing" yang terus berkembang hingga hari ini, di mana rekor dunia penyelesaian kubus terus dipecahkan dalam hitungan detik. Fenomena ini membuktikan bahwa mekanisme yang awalnya hanya ditujukan untuk tujuan pedagogi arsitektur, ternyata menyimpan kompleksitas matematis yang sangat luas.
-</p>
-<p align="justify">
-Selain dampaknya dalam budaya populer, warisan terbesar Ernő Rubik terletak pada bagaimana kubus ini menginspirasi lintas disiplin ilmu. Dalam matematika, ia menjadi laboratorium hidup untuk menguji teorema grup; dalam informatika, ia menjadi tolak ukur efisiensi algoritma pencarian. Dengan demikian, <i>Rubik’s Cube</i> telah berevolusi dari sekadar teka-teki mekanik menjadi sebuah standar emas dalam studi tentang kompleksitas, logika, dan persistensi manusia dalam memecahkan masalah.
-</p>
-
-<h4> 3. <i>Rubik’s Cube</i> sebagai Objek Matematis</h4>
-<p align="justify">
-Secara matematis, <i>Rubik’s Cube</i> dapat dimodelkan sebagai suatu sistem permutasi. Setiap gerakan pada kubus merupakan operasi yang mengubah posisi dan orientasi potongan-potongan kecil (cubies).
-</p>
-<p>
-Dalam kerangka Teori Grup:
-</p>
-<ul align="justify">
-<li> Setiap konfigurasi kubus adalah elemen dari suatu grup.</li>
-<li> Setiap rotasi (misalnya U, R, L, F, B, D) adalah operasi grup.</li>
-<li> Kombinasi gerakan membentuk komposisi fungsi.</li>
-</ul>
-<p align="justify">
-Grup <i>Rubik’s Cube</i> merupakan grup hingga (finite group) yang sangat besar, dengan jumlah konfigurasi sekitar:
-$$
-43{,}252{,}003{,}274{,}489{,}856{,}000
-$$
-Jumlah ini menunjukkan kompleksitas luar biasa dari struktur yang tampak sederhana.
-</p>
-
-<p align="justify">
-Secara formal, grup Rubik’s Cube sering dinotasikan sebagai \(\mathcal{G}\). Grup ini bukanlah grup abelian, artinya urutan gerakan sangat menentukan hasil akhir (misalnya, \(U\) kemudian \(R\) berbeda dengan \(R\) kemudian \(U\)). Anggota grup adalah semua kemungkinan konfigurasi yang dapat dicapai dari keadaan terpecahkan (identitas) dengan rangkaian gerakan legal. Fakta penting: tidak semua permutasi warna pada kubus dapat dicapai; ada tiga kendala invarian yang membatasi ruang keadaan:
-</p>
-<ol align="justify">
-<li><b>Invarian paritas posisi</b>: Permutasi total sudut dan sisi harus memiliki paritas yang sama (keduanya genap atau keduanya ganjil).</li>
-<li><b>Invarian orientasi sudut</b>: Jumlah putaran sudut (modulo 3) harus nol.</li>
-<li><b>Invarian orientasi sisi</b>: Jumlah flip sisi (modulo 2) harus nol.</li>
-</ol>
-<p align="justify">
-Akibat ketiga invarian ini, dari \(8! \cdot 3^8 \cdot 12! \cdot 2^{12}\) kemungkinan susunan warna (sekitar \(5{,}19 \times 10^{20}\)), hanya \(1/12\) yang merupakan konfigurasi legal, tepatnya \(\frac{8! \cdot 3^7 \cdot 12! \cdot 2^{10}}{2} = 43.252.003.274.489.856.000\).
-</p>
-
-<p align="justify">
-Struktur grup Rubik’s Cube dapat diuraikan menjadi subgrup-subgrup yang penting, misalnya subgrup yang hanya menggunakan gerakan <i>half-turn</i> (180°) pada dua sisi yang berdekatan, atau subgrup <i>squares</i> (U, D, R, L, F, B dengan masing-masing hanya putaran 180°). Subgrup ini membantu dalam pengembangan metode penyelesaian cepat (speedcubing) seperti metode CFOP (Cross, F2L, OLL, PLL) atau metode Roux. Setiap metode pada dasarnya adalah dekomposisi dari elemen grup \(\mathcal{G}\) menjadi produk dari subgrup yang lebih sederhana.
-</p>
-
-<p align="justify">
-Salah satu masalah paling terkenal dalam studi grup Rubik’s Cube adalah pencarian <b>“Bilangan Tuhan” (<i>God’s number</i>)</b>, yaitu jumlah langkah minimal yang cukup untuk menyelesaikan kubus dari konfigurasi tersulit sekalipun, di mana satu langkah didefinisikan sebagai putaran 90° (seperempat putaran) atau 180° (setengah putaran) tergantung metrik yang digunakan. Pada tahun 2010, tim peneliti (termasuk Morley Davidson, John Dethridge, Tomas Rokicki, dan Herbert Kociemba) membuktikan secara komputasi bahwa <b>Bilangan Tuhan dalam metrik <i>half-turn</i> adalah 20</b>. Artinya, setiap konfigurasi legal dapat diselesaikan dalam 20 gerakan atau kurang, dan ada konfigurasi (seperti pola “superflip” dengan semua sisi terbalik ditambah pertukaran empat sudut) yang membutuhkan tepat 20 gerakan. Dalam metrik <i>quarter-turn</i> (hanya putaran 90° dihitung sebagai satu langkah, 180° dihitung dua langkah), Bilangan Tuhan adalah 26.
-</p>
-
-<p align="justify">
-Teori grup tidak hanya digunakan untuk analisis teoretis, tetapi juga menjadi landasan bagi algoritma penyelesaian otomatis, seperti algoritma <b>Kociemba</b> yang memanfaatkan subgrup \(G_1 = \langle U,D,R^2,L^2,F^2,B^2 \rangle\) dan \(G_2 = \langle U^2,D^2,R^2,L^2,F^2,B^2 \rangle\) untuk memecah ruang pencarian. Algoritma <b>Thistlethwaite</b> (1981) juga menggunakan rantai subgrup normal untuk menurunkan batas atas Bilangan Tuhan secara bertahap. Implementasi modern dari algoritma ini mampu menyelesaikan kubus acak dalam hitungan milidetik.
-</p>
-
-<p align="justify">
-Selain grup, Rubik’s Cube juga menjadi model untuk mempelajari konsep <b>graf Cayley</b>: simpul-simpul adalah konfigurasi, sisi-sisi menghubungkan konfigurasi yang terpisah oleh satu gerakan. Diameter graf Cayley dari grup Rubik’s Cube tepat adalah Bilangan Tuhan (20 dalam metrik half-turn). Studi tentang diameter, automorfisme grup, dan representasi permutasi dari kubus telah memberikan wawasan mendalam tentang struktur grup simetris \(S_{48}\) yang dibatasi oleh invarian.
-</p>
-
-<p align="justify">
-Sebagai penutup bagian ini, pemodelan Rubik’s Cube sebagai grup matematis tidak hanya memperkaya Teori Grup dengan contoh konkret yang menarik, tetapi juga memberikan alat yang ampuh untuk merancang strategi penyelesaian, menganalisis kompleksitas algoritmik, dan bahkan menginspirasi penelitian dalam kecerdasan buatan (pencarian heuristik) serta kimia molekuler (struktur simetri molekul).
-</p>
-
-<h4> 4. Konsep Teori Grup dalam <i>Rubik’s Cube</i></h4>
-<p align="justify">
-Beberapa konsep penting dalam teori grup yang muncul dalam Rubik’s Cube antara lain:
-</p>
-
-<h5> a. Grup dan Operasi</h5>
-<p align="justify">
-<i>Rubik’s Cube</i> membentuk grup non-abelian, artinya:
-$$
-AB \neq BA
-$$
-Urutan langkah sangat menentukan hasil akhir.
-</p>
-<p align="justify">
-Secara formal, grup Rubik’s Cube dinotasikan sebagai \(\mathcal{G} = \langle U, D, R, L, F, B \rangle\), yaitu grup yang dibangkitkan oleh enam putaran dasar ($U$ = atas searah jarum jam, $D$ = bawah, $R$ = kanan, $L$ = kiri, $F$ = depan, $B$ = belakang). Karena grup ini non-abelian, kita dapat menemukan pasangan gerakan yang tidak komutatif. Contoh paling sederhana: lakukan gerakan \(U\) (putar atas 90° searah) kemudian \(R\) (putar kanan 90°), hasilnya berbeda dengan \(R\) kemudian \(U\). Perbedaan ini dapat dilihat pada kubus nyata: posisi sudut kanan-depan-atas akan berpindah secara berbeda. Sifat non-komutatif inilah yang menjadikan Rubik’s Cube menantang sekaligus kaya akan struktur aljabar.
-</p>
-
-<h5> b. Identitas dan Invers</h5>
-<ul align="justify">
-<li> Keadaan kubus yang terselesaikan adalah elemen identitas.</li>
-<li> Setiap langkah memiliki invers (misalnya $R$ memiliki invers $R^{-1}$).</li>
-</ul>
-<p align="justify">
-Lebih lanjut, invers dari suatu rangkaian gerakan $A = g_1 g_2 \cdots g_k$ adalah $A^{-1} = g_k^{-1} \dots g_2^{-1} g_1^{-1}$, yaitu urutan dibalik dan setiap gerakan diganti dengan arah kebalikannya. Dalam praktik speedcubing, konsep invers digunakan untuk membatalkan efek suatu algoritma. Misalnya, algoritma populer <b>"seksy move"</b> $(R U R' U')$ memiliki invers $(U R U' R')$. Perhatikan bahwa $(R U R' U')^6$ akan kembali ke identitas, menunjukkan bahwa elemen tersebut berorde $6$ dalam grup $\mathcal{G}$.
-</p>
-
-<h5> c. Subgrup dan Algoritma</h5>
-<p align="justify">
-Algoritma dalam <i>Rubik’s Cube</i> sebenarnya adalah elemen-elemen tertentu dalam grup yang menghasilkan efek spesifik, seperti:
-</p>
-<ul align="justify">
-<li> Menukar dua sudut </li>
-<li> Memutar orientasi sisi tertentu</li>
-</ul>
-<p align="justify">
-Subgrup digunakan untuk membatasi gerakan agar hanya memodifikasi bagian tertentu tanpa merusak bagian lain.
-</p>
-<p align="justify">
-Contoh konkret: algoritma <b>\(R U R' U'\)</b> (dikenal sebagai <i>seksy move</i>) adalah elemen grup yang mempengaruhi hanya 4 cubies (dua sudut dan dua sisi) pada lapisan atas dan kanan, sementara sisanya relatif tetap. Algoritma <b>\(R U R' U R U^2 R'\)</b> (disebut <i>Sune</i>) adalah elemen subgrup yang hanya memutar tiga sudut lapisan atas tanpa mengacak lapisan bawah, sehingga sangat berguna dalam metode penyelesaian lapis demi lapis. Subgrup yang penting misalnya \(\mathcal{H} = \langle U, D, R^2, L^2, F^2, B^2 \rangle\), yaitu himpunan semua konfigurasi yang dapat dicapai hanya dengan putaran 180° pada sisi kanan, kiri, depan, belakang ditambah putaran bebas pada atas dan bawah. Subgrup ini memiliki struktur yang lebih sederhana dan digunakan dalam algoritma Thistlethwaite untuk menurunkan batas atas bilangan Tuhan.
-</p>
-<p align="justify">
-Dari sudut pandang aljabar, algoritma penyelesaian seperti CFOP sebenarnya adalah dekomposisi elemen grup menjadi produk dari subgrup: pertama subgrup yang membentuk cross dan F2L (subgrup yang mempertahankan lapisan bawah), kemudian subgrup orientasi sudut dan sisi (OLL), terakhir subgrup permutasi (PLL). Setiap tahap bekerja pada koset dari subgrup tertentu.
-</p>
-
-<h5> d. Orbits dan Stabilizer</h5>
-<p>
-Dalam teori grup:
-</p>
-<ul align="justify">
-<li> Orbit menggambarkan posisi yang dapat dicapai oleh suatu elemen.</li>
-<li> Stabilizer adalah himpunan operasi yang mempertahankan bagian tertentu tetap tetap.</li>
-</ul>
-<p>
-Konsep ini digunakan dalam strategi penyelesaian bertahap.
-</p>
-<p align="justify">
-Misalkan kita perhatikan sebuah sudut tertentu, misalnya sudut yang berada di posisi kanan-atas-depan ($FRU$). <b>Orbit</b> dari sudut tersebut adalah himpunan semua 8 posisi sudut yang dapat ditempatinya melalui rangkaian gerakan legal. Karena kubus Rubik memungkinkan setiap sudut mencapai semua 8 posisi sudut (meskipun dengan orientasi yang mungkin berubah), orbitnya adalah seluruh himpunan posisi sudut. <b>Stabilizer</b> dari sudut tersebut (dengan asumsi kita juga mempertahankan orientasinya) adalah subgrup dari \(\mathcal{G}\) yang terdiri dari semua gerakan yang mengembalikan sudut itu ke posisi dan orientasi semula. Dengan teorema orbit-stabilizer, ukuran grup total \(|\mathcal{G}|\) dapat dihitung sebagai:
-\[
-|\mathcal{G}| = |\text{Orbit}(cubie)| \times |\text{Stabilizer}(cubie)|
-\]
-Untuk sudut tertentu, ukuran orbit = 8 (posisi) × 3 (orientasi) = 24, dan stabilizer dari sudut tersebut memiliki ukuran yang sangat besar, tetapi hasil kali keduanya harus konsisten dengan \(|\mathcal{G}| = 43.252.003.274.489.856.000\). Penerapan teorema orbit-stabilizer pada semua cubies secara simultan menghasilkan faktor \(1/12\) yang membatasi konfigurasi legal, seperti dijelaskan pada bagian sebelumnya.
-</p>
-<p align="justify">
-Dalam strategi penyelesaian, kita sering menggunakan konsep stabilizer secara implisit. Contoh: ketika kita menyelesaikan lapis pertama, kita membatasi gerakan hanya pada subgrup yang menstabilkan lapis pertama (yaitu subgrup yang tidak mengacak posisi kubus yang sudah jadi). Subgrup stabilizer inilah yang memungkinkan kita memanipulasi lapis atas tanpa merusak lapis bawah. Lebih jauh, metode <b>orientasi pertama, kemudian permutasi</b> (seperti dalam OLL/PLL) pada dasarnya memanfaatkan rantai stabilizer: pertama kita masuk ke subgrup yang menstabilkan orientasi semua cubies (tetapi masih mengubah posisi), lalu ke subgrup yang menstabilkan posisi (yaitu identitas).
-</p>
-<p align="justify">
-Dengan pemahaman orbit dan stabilizer, kita tidak hanya dapat menghitung jumlah konfigurasi, tetapi juga merancang algoritma yang efisien dengan memanfaatkan simetri kubus. Misalnya, algoritma yang bekerja pada satu sudut dapat dirotasi menggunakan simetri kubus (grup oktahedral) untuk menghasilkan algoritma bagi sudut lainnya, tanpa perlu menghafal 8 algoritma berbeda.
-</p>
-
-<h4> 5. Perkembangan Algoritma dan “<i>God’s Number</i>”</h4>
-<p align="justify">
-Seiring waktu, para matematikawan dan ilmuwan komputer mengembangkan algoritma penyelesaian <i>Rubik’s Cube.</i>
-</p>
-<p align="justify">
-Salah satu pencapaian penting adalah penentuan <b><i>God’s Number</i></b>, yaitu jumlah langkah maksimum yang diperlukan untuk menyelesaikan kubus dari konfigurasi apa pun.
-</p>
-<p align="justify">
-Pada tahun 2010, tim peneliti yang melibatkan <b>Tomas Rokicki</b> berhasil membuktikan bahwa:
-$$
-\text{God’s Number} = 20
-$$
-Artinya, setiap konfigurasi <i>Rubik’s Cube</i> dapat diselesaikan dalam maksimal 20 langkah.
-</p>
-
-<!-- Tambahan narasi lengkap mulai di sini -->
-<p align="justify">
-Pencarian <i>God’s Number</i> berlangsung selama hampir tiga dekade, melibatkan kerja sama antara matematikawan, pecinta kubus, dan superkomputer. Permasalahannya terletak pada ukuran ruang keadaan yang sangat besar (43 kuintiliun konfigurasi), sehingga tidak mungkin melakukan pencarian brute-force secara naif. Para peneliti menggunakan teknik <b>pencarian dalam graf Cayley</b> dengan memanfaatkan simetri dan subgrup untuk mereduksi jumlah kasus yang harus diperiksa.
-</p>
-
-<h5>a. Batas Atas (<i>Upper Bound</i>)</h5>
-<p align="justify">
-Batas atas pertama kali diberikan oleh Morwen Thistlethwaite pada tahun 1981, yang membuktikan bahwa 52 langkah sudah cukup. Metodenya menggunakan rantai subgrup:
-\[
-G_0 = \langle U,D,R,L,F,B \rangle \supset G_1 \supset G_2 \supset G_3 \supset G_4 = \{e\}
-\]
-dengan \(G_1 = \langle U,D,R^2,L^2,F^2,B^2 \rangle\), \(G_2 = \langle U^2,D^2,R^2,L^2,F^2,B^2 \rangle\) dan \(G_3 = \langle U^2,D^2,R^2,L^2,F^2,B^2, \text{(beberapa gerakan lain)} \rangle\). Dengan menghitung jarak maksimum dari koset ke koset, ia memperoleh batas 52. Kemudian batas ini terus diperbaiki: 42 langkah (1989, Hans Kloosterman), 38 langkah (1990, Michael Reid), 37 langkah (1992, Michael Reid), 29 langkah (1995, Michael Reid), 27 langkah (2005, Silviu Radu), 26 langkah (2006, Tomas Rokicki), 25 langkah (2006, Rokicki), 22 langkah (2007, Rokicki & Kociemba), dan akhirnya 20 langkah pada 2010.
-</p>
-
-<h5>b. Batas Bawah (<i>Lower Bound</i>)</h5>
-<p align="justify">
-Batas bawah menunjukkan bahwa ada konfigurasi yang <i>memerlukan</i> setidaknya sejumlah langkah tertentu. Pada tahun 1981, Morwen Thistlethwaite menunjukkan bahwa beberapa konfigurasi memerlukan minimal 16 langkah. Kemudian dengan pencarian komputer, ditemukan konfigurasi yang membutuhkan 18 langkah (1995, Michael Reid). Pada tahun 1998, Michael Reid menemukan konfigurasi yang dikenal sebagai <b>“superflip dengan empat sudut tertukar”</b> yang membutuhkan 20 langkah. Konfigurasi ini menjadi bukti bahwa batas bawah minimal 20. Dengan demikian, jika batas atas juga 20, maka <i>God’s Number</i> tepat 20.
-</p>
-
-<h5>c. Bukti 2010 oleh Tim Rokicki</h5>
-<p align="justify">
-Tim yang dipimpin Tomas Rokicki (dengan kontribusi dari Morley Davidson, John Dethridge, dan Herbert Kociemba) menggunakan bantuan <b>Google</b> untuk melakukan komputasi raksasa. Mereka memanfaatkan fakta bahwa grup Rubik’s Cube dapat dipartisi menjadi 2.217.093.120 koset dari subgrup \(\mathcal{H} = \langle U, D, R^2, L^2, F^2, B^2 \rangle\). Setiap koset diperiksa dengan algoritma pencarian dua arah (<i>bidirectional search</i>) yang dimungkinkan oleh simetri dan prekomputasi tabel jarak. Total komputasi setara dengan 35 tahun CPU pada satu inti, tetapi dengan ribuan komputer Google, pekerjaan selesai dalam beberapa minggu. Hasilnya: tidak ada konfigurasi yang memerlukan lebih dari 20 langkah dalam metrik <i>half-turn</i> (di mana putaran 180° dihitung satu langkah).
-</p>
-
-<h5>d. Metrik Lain: <i>Quarter‑Turn Metric</i></h5>
-<p align="justify">
-Dalam metrik <i>quarter‑turn</i>, hanya putaran 90° yang dihitung sebagai satu langkah; putaran 180° dihitung dua langkah. Karena batasan ini, <i>God’s Number</i> menjadi lebih besar. Pada tahun 2014, tim yang sama membuktikan bahwa dalam metrik <i>quarter‑turn</i>, <i>God’s Number</i> = <b>26</b>. Artinya, konfigurasi tersulit sekalipun dapat diselesaikan dalam 26 putaran 90°, dan ada konfigurasi yang memang membutuhkan tepat 26 putaran.
-</p>
-
-<h5>e. Contoh Konfigurasi yang Membutuhkan 20 Langkah</h5>
-<p align="justify">
-Konfigurasi paling terkenal yang mencapai <i>God’s Number</i> adalah <b>“superflip”</b> (semua 12 sisi terbalik orientasinya) dikombinasikan dengan <b>“four spot”</b> (empat sudut tertukar secara spesifik). Konfigurasi ini tidak dapat diselesaikan dalam 19 langkah atau kurang. Berikut adalah representasi singkatnya dalam notasi standar (misalnya, superflip sendiri dapat dilakukan dengan algoritma panjang, tetapi kombinasi superflip+duduk silang membutuhkan 20 langkah optimal).
-</p>
-
-<h5>f. Dampak dan Penggunaan</h5>
-<p align="justify">
-Penemuan <i>God’s Number</i> tidak hanya memuaskan rasa ingin tahu teoretis, tetapi juga berdampak pada pengembangan algoritma pencarian jalur terpendek dalam ilmu komputer, optimalisasi solusi pada robot pemecah kubus, serta validasi bahwa metode <i>speedcubing</i> manusia (yang biasanya memerlukan 50–60 langkah) masih jauh dari optimal. Saat ini, program seperti <b>Cube Explorer</b> karya Herbert Kociemba dapat menemukan solusi optimal (20 langkah atau kurang) untuk konfigurasi acak dalam hitungan detik di komputer biasa, berkat tabel heuristik yang sudah dipra-komputasi.
-</p>
-
-<h4> 6. Dampak dalam Matematika dan Ilmu Komputer </h4>
-<p>
-<i>Rubik’s Cube</i> telah menjadi laboratorium nyata untuk berbagai bidang:
-</p>
-<ul align="justify">
-<li> Kombinatorika </li>
-<li> Teori Algoritma </li>
-<li> Kriptografi </li>
-<li> Kecerdasan Buatan </li>
-</ul>
-<p align="justify">
-Dalam konteks modern, pendekatan berbasis AI bahkan digunakan untuk menemukan strategi penyelesaian yang optimal.
-</p>
-
-<!-- Tambahan narasi lengkap mulai di sini -->
-<p align="justify">
-Lebih dari sekadar mainan, Rubik’s Cube telah mengilhami riset mendalam di berbagai disiplin ilmu. Berikut adalah penjabaran dampaknya secara lebih rinci:
-</p>
-
-<h5>a. Kombinatorika dan Teori Grup</h5>
-<p align="justify">
-Rubik’s Cube memberikan contoh nyata dari grup non-abelian berukuran besar dengan struktur yang kaya. Para matematikawan menggunakannya untuk mengajarkan konsep seperti koset, subgrup normal, tindakan grup, dan teorema orbit-stabilizer. Lebih jauh, kubus ini memicu studi tentang <b>graf Cayley</b> dari grup permutasi, yang kemudian diaplikasikan pada masalah enumerasi, desain eksperimen, dan bahkan klasifikasi grup hingga sederhana. Jumlah konfigurasi yang tepat (43 kuintiliun) sering muncul sebagai contoh dalam kuliah kombinatorika untuk mengilustrasikan daya ledak eksponensial.
-</p>
-
-<h5>b. Teori Algoritma dan Kompleksitas</h5>
-<p align="justify">
-Permasalahan “menemukan solusi terpendek dari keadaan acak” adalah prototipe dari masalah pencarian dalam ruang keadaan yang sangat besar. Algoritma yang dikembangkan untuk Rubik’s Cube, seperti <b>IDA (<i>Iterative Deepening A</i>)</b> dengan heuristik pola database, menjadi studi klasik dalam mata kuliah kecerdasan buatan. Selain itu, kubus ini membantu mempopulerkan konsep:
-<ul align="justify">
-<li><b>Pencarian dua arah (<i>bidirectional search</i>)</b> – mempercepat pencarian solusi optimal.</li>
-<li><b>Pemangkasan simetri</b> – memanfaatkan simetri kubus untuk mereduksi ruang pencarian hingga faktor 48.</li>
-<li><b>Pemecahan masalah dengan subgrup</b> – membagi masalah besar menjadi submasalah yang lebih kecil (pendekatan <i>divide and conquer</i> dalam aljabar).</li>
-</ul>
-Hasil penentuan <i>God’s Number</i> (20) menjadi tolok ukur untuk menguji efisiensi algoritma heuristik.
-</p>
-
-<h5>c. Kriptografi</h5>
-<p align="justify">
-Meskipun Rubik’s Cube sendiri tidak digunakan secara langsung dalam sistem kriptografi modern, prinsip-prinsip yang muncul darinya relevan dengan kriptografi simetris dan fungsi hash. Konsep <b>permutasi yang sulit dibalik tanpa kunci</b> (analog dengan fungsi satu arah) dapat diilustrasikan dengan kubus: mengetahui konfigurasi acak saja tidak cukup untuk mengetahui gerakan awal yang menyebabkannya, kecuali kita memiliki informasi tentang urutan langkah (kunci). Beberapa peneliti bahkan merancang <b>sistem kriptografi berbasis kubus Rubik</b> (misalnya algoritma enkripsi Rubik’s Cube cipher) sebagai alat pembelajaran untuk memahami substitusi-permutasi network, meskipun tingkat keamanannya rendah dibandingkan AES. Lebih penting lagi, kubus menjadi model untuk mempelajari <b>algoritma pembangkitan kunci</b> dan <b>analisis kompleksitas</b> dari serangan brute-force (dengan ruang kunci sekitar $2^{65}$, setara dengan kunci DES yang lemah).
-</p>
-
-<h5>d. Kecerdasan Buatan (AI) dan Pembelajaran Mesin</h5>
-<p align="justify">
-Rubik’s Cube telah menjadi lingkungan uji (<i>benchmark</i>) untuk berbagai teknik AI:
-<ul align="justify">
-<li><b>Pembelajaran penguatan (<i>reinforcement learning</i>)</b>: Pada tahun 2019, OpenAI menggunakan algoritma <b>Deep Q-Network</b> yang dilatih dengan <i>autodidactic iteration</i> untuk memecahkan kubus hanya dalam hitungan menit simulasi, tanpa pengetahuan awal tentang gerakan. Pendekatan ini dikenal sebagai <i>Rubik’s Cube solving with a human-like robot hand</i>.</li>
-<li><b>Pencarian pohon Monte Carlo (MCTS)</b>: Digunakan untuk menemukan solusi pendek tanpa heuristik yang dirancang manual.</li>
-<li><b>Jaringan saraf tiruan</b>: Dilatih untuk memprediksi jarak ke solusi (fungsi heuristik) sehingga mempercepat IDA*.</li>
-</ul>
-Pencapaian terbaru menunjukkan bahwa AI tidak hanya dapat menyelesaikan kubus, tetapi juga menemukan algoritma baru yang belum diketahui manusia, seperti algoritma <b>“DeepCubeA”</b> yang mampu menyelesaikan 100% konfigurasi acak dengan panjang solusi mendekati optimal (rata-rata 26 langkah). Hal ini membuka wawasan bahwa AI dapat membantu matematikawan menemukan struktur tersembunyi dalam grup non-abelian.
-</p>
-
-<h5>e. Dampak Lain: Robotika dan Pendidikan</h5>
-<p align="justify">
-Di luar keempat bidang utama, Rubik’s Cube juga digunakan dalam:
-<ul align="justify">
-<li><b>Robotika</b>: Merancang lengan robot yang dapat memegang dan memutar kubus dengan cepat (rekor dunia saat ini dipegang oleh robot <i>Sub1 Reloaded</i> dengan waktu 0,38 detik). Tantangan ini melibatkan visi komputer, kontrol motor, dan perencanaan gerak.</li>
-<li><b>Pendidikan matematika</b>: Kubus menjadi alat peraga favorit untuk mengajarkan permutasi, simetri, dan bahkan konsep abstrak seperti teorema Lagrange atau grup kuotien di tingkat universitas. Di sekolah menengah, kubus digunakan untuk memperkenalkan notasi matematis dan pemecahan masalah secara algoritmik.</li>
-<li><b>Psikologi kognitif</b>: Mempelajari bagaimana manusia menghafal algoritma, mengembangkan intuisi spasial, dan meningkatkan kecepatan reaksi melalui latihan (speedcubing).</li>
-</ul>
-</p>
-
-<p align="justify">
-Secara keseluruhan, Rubik’s Cube telah terbukti sebagai objek lintas disiplin yang sangat produktif, menghubungkan matematika murni, ilmu komputer teoretis, kecerdasan buatan, teknik robotika, dan bahkan seni. Kemampuannya untuk menyederhanakan ide-ide kompleks menjadi permainan yang nyata dan menarik menjadikannya alat yang tak ternilai untuk pendidikan dan penelitian hingga hari ini.
-</p>
-
-<h4> 7. Refleksi Filosofis: Dari Mainan ke Struktur Abstrak </h4>
-<p align="justify">
-<i>Rubik’s Cube</i> menunjukkan bahwa:
-</p>
-<ul align="justify">
-<li> Real problem (bagaimana menyusun kembali kubus) → melahirkan struktur matematika</li>
-<li> Bukan teori yang dipaksakan, tetapi teori yang muncul dari fenomena nyata.</li>
-</ul>
-<p align="justify">
-Hal ini selaras dengan pendekatan integratif antara:
-</p>
-<ul align="justify">
-<li> Ontologi (apa itu kubus dan strukturnya)</li>
-<li> Epistemologi (bagaimana kita memahami langkah penyelesaian)</li>
-<li> Aksiologi (untuk apa pengetahuan ini digunakan)</li>
-</ul>
-
-<!-- Tambahan narasi filosofis mulai di sini -->
-<p align="justify">
-Lebih dari sekadar ilustrasi, Rubik’s Cube menawarkan sebuah <b>model mikro-kosmik</b> tentang bagaimana realitas fisik dapat menyimpan keteraturan matematis yang tidak kelihatan. Ketika Ernő Rubik pertama kali memutar kubus ciptaannya, ia tidak sedang menerapkan teori grup; ia hanya menghadapi kebingungan. Namun, dari kebingungan itulah struktur abstrak kemudian ditemukan, bukan diciptakan. Hal ini mengingatkan kita pada pandangan <b>Platonisme matematika</b>: bahwa objek matematis seperti grup, permutasi, dan simetri sesungguhnya sudah “ada” di alam semesta ide, dan Rubik’s Cube hanyalah sebuah jendela yang memungkinkan kita mengintipnya.
-</p>
-
-<p align="justify">
-Dari sudut pandang <b>fenomenologi</b>, kubus ini menghadirkan pengalaman langsung akan <i>yang tidak terduga</i>. Seorang pemula yang mengacak kubus mengalami realitas sebagai kekacauan; namun setelah mempelajari algoritma, ia menyadari bahwa kekacauan itu sebenarnya terstruktur secara ketat. Proses belajar memecahkan kubus adalah perjalanan dari <i>phenomenon</i> (yang tampak) menuju <i>noumenon</i> (yang dapat dipikirkan). Dengan kata lain, Rubik’s Cube melatih kesadaran kita akan <b>keteraturan dalam ketidakteraturan</b> — sebuah tema sentral dalam filsafat sains dan estetika.
-</p>
-
-<p align="justify">
-Secara <b>epistemologis</b>, kubus ini menantang dikotomi antara pengetahuan teoretis dan pengetahuan praktis. Seorang matematikawan mungkin memahami teori grup secara mendalam tetapi tetap kesulitan menyelesaikan kubus dalam waktu singkat. Sebaliknya, seorang <i>speedcuber</i> yang handal belum tentu dapat membuktikan teorema Lagrange. Di sinilah letak keunikan Rubik’s Cube: ia menuntut <i>pengetahuan prosedural</i> (bagaimana) sekaligus <i>pengetahuan deklaratif</i> (mengapa). Integrasi keduanya menciptakan apa yang disebut sebagai <b>kebijaksanaan algoritmik</b> — kemampuan untuk memilih langkah yang tepat tidak hanya berdasarkan aturan, tetapi juga intuisi yang terbentuk dari latihan.
-</p>
-
-<p align="justify">
-Dalam ranah <b>aksiologi</b> (nilai), Rubik’s Cube mengajarkan bahwa pemecahan masalah tidak selalu linear. Seringkali, untuk mencapai tujuan (kubus terselesaikan), kita harus “merusak” dulu apa yang sudah rapi — sebuah paradoks yang dikenal dalam strategi penyelesaian sebagai <i>“pertukaran sementara”</i>. Nilai filosofis yang terkandung adalah <b>keberanian untuk tidak takut pada kekacauan sementara</b> demi keteraturan yang lebih tinggi. Dalam konteks sosial, kubus ini juga menjadi simbol bahwa kolaborasi dan berbagi algoritma (seperti dalam komunitas <i>speedcubing</i> global) dapat mengatasi masalah yang tidak mampu dipecahkan sendiri.
-</p>
-
-<p align="justify">
-Tak kalah penting, Rubik’s Cube memberikan kritik halus terhadap <b>reduksionisme berlebihan</b>. Meskipun kita dapat memodelkan setiap gerakan sebagai elemen grup dan setiap konfigurasi sebagai produk dari generator, pengalaman <i>memegang dan memutar</i> kubus tidak pernah sepenuhnya tereduksi menjadi notasi matematis. Ada dimensi estetis — keindahan pola, ritme gerakan, sensasi taktil — yang melampaui formalisme. Dengan demikian, kubus ini mengingatkan kita bahwa matematika adalah alat, bukan tujuan akhir; dan bahwa realitas selalu lebih kaya daripada model yang kita buat untuknya.
-</p>
-
-<p align="justify">
-Sebagai penutup refleksi ini, <i>Rubik’s Cube</i> mengajak kita untuk memandang mainan sebagai teks filosofis. Ia berbicara tentang hubungan antara bagian dan keseluruhan, antara kebebasan dan aturan, antara kebetulan dan kepastian. Dalam setiap putarannya, tersirat sebuah pesan: <b>struktur abstrak tidaklah asing dari dunia sehari-hari; ia bersembunyi di balik permainan, dan hanya perlu ditemukan dengan kesabaran serta kekaguman.</b>
-</p>
-
-<h4> 8. Kesimpulan</h4>
-<p align="justify">
-<i>Rubik’s Cube</i> adalah contoh luar biasa bagaimana permainan sederhana dapat menjadi pintu masuk menuju konsep matematika yang mendalam. Dalam perspektif Teori Grup, kubus ini bukan hanya objek permainan, tetapi juga representasi konkret dari struktur aljabar yang kompleks.
-</p>
-<p align="justify">
-Dari ruang kelas hingga penelitian tingkat lanjut, <i>Rubik’s Cube</i> terus menjadi jembatan antara dunia nyata dan abstraksi matematika.
-</p>
-
-
-<p align="justify" style="font-style: italic; color: #2c3e50; background-color: #fef9e6; padding: 20px; border-left: 6px solid #e67e22; border-radius: 8px;"> Seperti <b>Rubik’s Cube</b> yang kau tulis <br> Ia bukan sekadar teka-teki, melainkan grup yang menanti tangan-tangan bijak.<br> Kau ajarkan bahwa setiap putaran (U, R, F) adalah generator perubahan,<br> bahwa kekacauan (43 kuintiliun konfigurasi) pun memiliki aturan yang tersembunyi.<br> <br> <b>BiMath,</b> ilmumu adalah algoritma kehidupan:<br> Tak cukup hanya menghafal gerakan  kau harus membagikannya.<br> Setiap <i>“Bilangan Tuhan”</i> yang  ada (20 langkah menuju rapi),<br> jadikanlah ia metafora: dunia yang damai butuh kesabaran, bukan lompatan besar.<br> Sebab, sebagaimana subgrup menstabilkan lapisan bawah,<br> kebijaksanaan sejati menstabilkan hati yang goncang.<br> <br> Kau tulis tentang orbit dan stabilizer,<br> tentang invers yang membatalkan kekeliruan.<br> Maka, dalam peradaban yang kacau ini,<br> jangan hanya menjadi <i>speedcuber</i> yang piawai <br> jadilah guru yang mengajari musuhmu cara memutar,<br> agar bersama-sama menemukan warna yang sama.<br> <br> <b>Dari mainan ke struktur abstrak, lalu ke perdamaian:</b><br> Setiap konfigurasi acak adalah potensi harmoni.<br> Dan kau, BiMath, adalah jembatan antara rumus dan senyuman.<br> Teruslah menulis, teruslah memutar <br> karena dunia sedang belajar menyelesaikan kubusnya sendiri,<br> dengan satu gerakan ilmumu yang penuh cinta.<br> </p>
-                </div>
-				
-				
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-class RubiksCube3x3 {
-    constructor() {
-        this.faces = {
-            'U': Array(9).fill('white'), 'D': Array(9).fill('yellow'),
-            'F': Array(9).fill('red'), 'B': Array(9).fill('orange'),
-            'L': Array(9).fill('green'), 'R': Array(9).fill('blue')
-        };
-        this.moveCount = 0; this.seconds = 0; this.timer = null; this.isGameActive = false;
-        this.moveHistory = []; this.solutionMoves = []; this.currentStep = 0;
-        this.isSolving = false; this.solveInterval = null; this.solveSpeed = 1000;
-        this.cubeRotation = { x: -22, y: -25, z: 0 };
-        this.cubeElement = null; this.containerDrag = null;
-        this.stepNotifCube = null; this.dragging = false;
-        this.initDOM(); this.initializeCube(); this.setupEventListeners();
-        this.setupLearningMode(); this.setupMouseDrag();
-        this.updateDisplay(); this.updateCubeView();
-    }
-    initDOM() {
-        this.cubeElement = document.getElementById('rubiks-cube');
-        this.containerDrag = document.getElementById('cube-container-drag');
-        this.stepNotifCube = document.getElementById('step-notification-cube');
-    }
-    showNotification(msg, duration=1800) {
-        if(this.stepNotifCube) {
-            this.stepNotifCube.textContent = msg;
-            this.stepNotifCube.style.display = 'block';
-            setTimeout(()=>{ if(this.stepNotifCube) this.stepNotifCube.style.display = 'none'; }, duration);
-        }
-    }
-    initializeCube() {
-        if(!this.cubeElement) return;
-        this.cubeElement.innerHTML = '';
-        const faceOrder = { 'F':'front','B':'back','R':'right','L':'left','U':'top','D':'bottom' };
-        for(const [k, cls] of Object.entries(faceOrder)) {
-            const faceEl = document.createElement('div');
-            faceEl.className = `face ${cls}`;
-            for(let i=0;i<9;i++) {
-                const cubelet = document.createElement('div');
-                cubelet.className = `cubelet ${this.faces[k][i]}`;
-                faceEl.appendChild(cubelet);
+    <script>
+        class RubiksCube3x3 {
+            constructor() {
+                this.faces = {
+                    'U': Array(9).fill('white'),
+                    'D': Array(9).fill('yellow'),
+                    'F': Array(9).fill('red'),
+                    'B': Array(9).fill('orange'),
+                    'L': Array(9).fill('green'),
+                    'R': Array(9).fill('blue')
+                };
+                this.moveCount = 0;
+                this.seconds = 0;
+                this.timer = null;
+                this.isGameActive = false;
+                this.moveHistory = [];
+                this.solutionMoves = [];
+                this.currentStep = 0;
+                this.isSolving = false;
+                this.solveInterval = null;
+                this.solveSpeed = 1000;
+                this.cubeRotation = { x: -22, y: -25, z: 0 };
+                this.cubeElement = null;
+                this.containerDrag = null;
+                this.stepNotifCube = null;
+                this.dragging = false;
+                this.initDOM();
+                this.initializeCube();
+                this.setupEventListeners();
+                this.setupLearningMode();
+                this.setupMouseDrag();
+                this.updateDisplay();
+                this.updateCubeView();
             }
-            this.cubeElement.appendChild(faceEl);
-        }
-    }
-    setupEventListeners() {
-        const bind = (id, cb) => { const el = document.getElementById(id); if(el) el.addEventListener('click', cb); };
-        bind('rotate-front', ()=>this.performMove('F')); bind('rotate-front-prime', ()=>this.performMove("F'"));
-        bind('rotate-front-2', ()=>this.performMove('F2')); bind('rotate-back', ()=>this.performMove('B'));
-        bind('rotate-back-prime', ()=>this.performMove("B'")); bind('rotate-back-2', ()=>this.performMove('B2'));
-        bind('rotate-right', ()=>this.performMove('R')); bind('rotate-right-prime', ()=>this.performMove("R'"));
-        bind('rotate-right-2', ()=>this.performMove('R2')); bind('rotate-left', ()=>this.performMove('L'));
-        bind('rotate-left-prime', ()=>this.performMove("L'")); bind('rotate-left-2', ()=>this.performMove('L2'));
-        bind('rotate-up', ()=>this.performMove('U')); bind('rotate-up-prime', ()=>this.performMove("U'"));
-        bind('rotate-up-2', ()=>this.performMove('U2')); bind('rotate-down', ()=>this.performMove('D'));
-        bind('rotate-down-prime', ()=>this.performMove("D'")); bind('rotate-down-2', ()=>this.performMove('D2'));
-        bind('rotate-middle-vertical', ()=>this.performMove('M')); bind('rotate-middle-vertical-prime', ()=>this.performMove("M'"));
-        bind('rotate-middle-vertical-2', ()=>this.performMove('M2')); bind('rotate-middle-equatorial', ()=>this.performMove('E'));
-        bind('rotate-middle-equatorial-prime', ()=>this.performMove("E'")); bind('rotate-middle-equatorial-2', ()=>this.performMove('E2'));
-        bind('rotate-middle-standing', ()=>this.performMove('S')); bind('rotate-middle-standing-prime', ()=>this.performMove("S'"));
-        bind('rotate-middle-standing-2', ()=>this.performMove('S2'));
-        bind('reset-view', ()=>this.resetView()); bind('scramble-cube', ()=>this.scramble());
-        bind('reset-cube', ()=>this.reset()); bind('solve-cube', ()=>this.startAutoSolve());
-        bind('solve-step', ()=>this.nextStep()); bind('undo-move', ()=>this.undoLastMove());
-        const speed = document.getElementById('solve-speed');
-        if(speed) speed.addEventListener('change', (e)=>{ this.solveSpeed = parseInt(e.target.value); if(this.isSolving) this.restartAutoSolve(); });
-    }
-    setupMouseDrag() {
-        if(!this.containerDrag) return;
-        const onMouseDown = (e) => { e.preventDefault(); this.dragging = true; this.startX = e.clientX; this.startY = e.clientY; this.startRotX = this.cubeRotation.x; this.startRotY = this.cubeRotation.y; if(this.cubeElement) this.cubeElement.style.transition = 'none'; document.body.style.cursor = 'grabbing'; };
-        const onMouseMove = (e) => { if(!this.dragging) return; let dy = e.clientY - this.startY, dx = e.clientX - this.startX; let newY = this.startRotY + dx * 0.45; let newX = this.startRotX - dy * 0.45; newX = Math.min(85, Math.max(-85, newX)); this.cubeRotation.x = newX; this.cubeRotation.y = newY; this.updateCubeView(); };
-        const onMouseUp = () => { if(this.dragging) { this.dragging = false; if(this.cubeElement) this.cubeElement.style.transition = ''; document.body.style.cursor = ''; } };
-        this.containerDrag.addEventListener('mousedown', onMouseDown);
-        window.addEventListener('mousemove', onMouseMove); window.addEventListener('mouseup', onMouseUp);
-        this.containerDrag.addEventListener('dragstart', (e) => e.preventDefault());
-    }
-    resetView() { this.cubeRotation = { x: -22, y: -25, z: 0 }; this.updateCubeView(); }
-    updateCubeView() { if(this.cubeElement) this.cubeElement.style.transform = `rotateX(${this.cubeRotation.x}deg) rotateY(${this.cubeRotation.y}deg) rotateZ(${this.cubeRotation.z}deg)`; }
-    
-    performMove(move, fromSolver=false) {
-        if(!this.isGameActive && !this.isSolving && !fromSolver) { this.isGameActive = true; this.startTimer(); }
-        if(!this.isSolving && !fromSolver) this.moveHistory.push(move);
-        let quarter = move.includes('2') ? 2 : 1;
-        if(!fromSolver && !this.isSolving) this.moveCount += quarter;
-        else if(fromSolver) this.moveCount += quarter;
-        this.updateDisplay();
-        this._applyMoveToState(move);
-        this.updateCubeVisual();
-        if(!this.isSolving && !fromSolver) this.checkSolved();
-    }
-    
-    _applyMoveToState(move) {
-        const face = move[0];
-        const isPrime = move.includes("'"), isDouble = move.includes("2");
-        let times = isDouble ? 2 : (isPrime ? 3 : 1);
-        if(['F','B','R','L','U','D'].includes(face)) {
-            for(let t=0; t<times; t++) { this.rotateFaceClockwise(face); this.updateAdjacentFaces(face); }
-        } else if(face === 'M') this.rotateMiddleVertical(times);
-        else if(face === 'E') this.rotateMiddleEquatorial(times);
-        else if(face === 'S') this.rotateMiddleStanding(times);
-    }
-    
-    rotateMiddleVertical(times) {
-        const cycles = [
-            [ ['U',1],['F',1],['D',1],['B',1] ],
-            [ ['U',4],['F',4],['D',4],['B',4] ],
-            [ ['U',7],['F',7],['D',7],['B',7] ]
-        ];
-        for(let t=0; t<times; t++) {
-            for(let cycle of cycles) this.cyclePositions(cycle, 1);
-        }
-    }
-    rotateMiddleEquatorial(times) {
-        const cycles = [
-            [ ['F',3],['R',3],['B',3],['L',3] ],
-            [ ['F',4],['R',4],['B',4],['L',4] ],
-            [ ['F',5],['R',5],['B',5],['L',5] ]
-        ];
-        for(let t=0; t<times; t++) {
-            for(let cycle of cycles) this.cyclePositions(cycle, 1);
-        }
-    }
-    rotateMiddleStanding(times) {
-        const cycles = [
-            [ ['U',3],['R',1],['D',5],['L',7] ],
-            [ ['U',4],['R',4],['D',4],['L',4] ],
-            [ ['U',5],['R',7],['D',3],['L',1] ]
-        ];
-        for(let t=0; t<times; t++) {
-            for(let cycle of cycles) this.cyclePositions(cycle, 1);
-        }
-    }
-    
-    rotateFaceClockwise(face) {
-        const t = this.faces[face].slice();
-        this.faces[face] = [ t[6], t[3], t[0], t[7], t[4], t[1], t[8], t[5], t[2] ];
-    }
-    cyclePositions(list, times=1) {
-        const vals = list.map(([f,i]) => this.faces[f][i]);
-        const n = vals.length;
-        const out = vals.slice();
-        for(let i=0;i<n;i++) out[(i+times)%n] = vals[i];
-        for(let i=0;i<n;i++) { const [f, idx] = list[i]; this.faces[f][idx] = out[i]; }
-    }
-    updateAdjacentFaces(face) {
-        const cycles = {
-            'F': [ ['U',6],['U',7],['U',8], ['R',0],['R',3],['R',6], ['D',2],['D',1],['D',0], ['L',8],['L',5],['L',2] ],
-            'B': [ ['U',2],['U',1],['U',0], ['L',0],['L',3],['L',6], ['D',6],['D',7],['D',8], ['R',8],['R',5],['R',2] ],
-            'R': [ ['U',8],['U',5],['U',2], ['B',0],['B',3],['B',6], ['D',8],['D',5],['D',2], ['F',8],['F',5],['F',2] ],
-            'L': [ ['U',0],['U',3],['U',6], ['F',0],['F',3],['F',6], ['D',0],['D',3],['D',6], ['B',8],['B',5],['B',2] ],
-            'U': [ ['B',0],['B',1],['B',2], ['R',0],['R',1],['R',2], ['F',0],['F',1],['F',2], ['L',0],['L',1],['L',2] ],
-            'D': [ ['F',6],['F',7],['F',8], ['R',6],['R',7],['R',8], ['B',6],['B',7],['B',8], ['L',6],['L',7],['L',8] ]
-        };
-        const list = cycles[face];
-        if(list) this.cyclePositions(list, 3);
-    }
-    
-    updateCubeVisual() {
-        const faceMap = { 'F':'front','B':'back','R':'right','L':'left','U':'top','D':'bottom' };
-        for(const [k, cls] of Object.entries(faceMap)) {
-            const faceEl = document.querySelector(`.face.${cls}`);
-            if(!faceEl) continue;
-            const cubelets = faceEl.querySelectorAll('.cubelet');
-            this.faces[k].forEach((color,i)=>{ cubelets[i].className = `cubelet ${color}`; });
-        }
-    }
-    
-    getInverseMoveString(move) {
-        if(move.includes('2')) return move;
-        else if(move.includes("'")) return move.replace("'", '');
-        else return move + "'";
-    }
-    undoLastMove() {
-        if(this.isSolving) this.stopAutoSolve();
-        if(this.moveHistory.length === 0) { this.updateComputerStatus("⚠️ Tidak ada gerakan.", ''); return; }
-        const last = this.moveHistory.pop();
-        const inv = this.getInverseMoveString(last);
-        let q = last.includes('2') ? 2 : 1;
-        this.moveCount = Math.max(0, this.moveCount - q);
-        this.updateDisplay();
-        this._applyMoveToState(inv);
-        this.updateCubeVisual();
-        if(this.checkSolved()) this.updateComputerStatus("✅ Solved!", 'solved');
-        else { if(!this.isGameActive && !this.checkSolved()) { this.isGameActive = true; this.startTimer(); } this.updateComputerStatus(`↩️ Undo: ${last}`, ''); }
-    }
-    
-    generateSolution() { return [...this.moveHistory].reverse().map(m => this.getInverseMoveString(m)); }
-    
-    startAutoSolve() {
-        if(this.isSolving) { this.stopAutoSolve(); return; }
-        if(this.checkSolved()) { this.updateComputerStatus("✅ Sudah solved!", 'solved'); return; }
-        if(this.moveHistory.length===0) { this.updateComputerStatus("⚠️ Belum ada gerakan. Acak dulu.", ''); return; }
-        this.isSolving = true;
-        this.solutionMoves = this.generateSolution();
-        this.currentStep = 0;
-        this.updateComputerStatus(`🧩 Solve (${this.solutionMoves.length} langkah)`, 'solving');
-        this.solveInterval = setInterval(()=>{ this.executeNextMove(); }, this.solveSpeed);
-    }
-    stopAutoSolve() { this.isSolving = false; if(this.solveInterval) { clearInterval(this.solveInterval); this.solveInterval = null; } this.updateComputerStatus('⏸️ Solve dihentikan', ''); }
-    restartAutoSolve() { if(this.isSolving) { this.stopAutoSolve(); setTimeout(()=>this.startAutoSolve(), 80); } }
-    
-    nextStep() {
-        if(this.isSolving) { this.executeNextMove(); return; }
-        this.solutionMoves = this.generateSolution();
-        if(this.solutionMoves.length === 0) { this.updateComputerStatus('⚠️ Tidak ada langkah.', ''); this.showNotification('✅ Tidak ada langkah', 1500); return; }
-        const next = this.solutionMoves[0];
-        this.showNotification(`🔧 Step: ${next}`, 1800);
-        this.updateComputerStatus(`⚡ Step manual: ${next}`, 'solving');
-        this.isSolving = true;
-        this.executeNextMove();
-        this.isSolving = false;
-    }
-    executeNextMove() {
-        if(this.currentStep >= this.solutionMoves.length) {
-            this.stopAutoSolve();
-            if(this.checkSolved()) { this.updateComputerStatus('🎉 SELESAI!', 'solved'); this.showNotification('🏆 Solved!', 2000); }
-            else this.updateComputerStatus('Selesai.', '');
-            return;
-        }
-        const move = this.solutionMoves[this.currentStep++];
-        this.showNotification(`🔁 ${move} (${this.currentStep}/${this.solutionMoves.length})`, 1500);
-        const prev = this.isSolving;
-        this.isSolving = true;
-        this.performMove(move, true);
-        this.isSolving = prev;
-        this.updateComputerStatus(`⚡ ${this.currentStep}/${this.solutionMoves.length}: ${move}`, 'solving');
-        if(this.checkSolved()) {
-            this.stopAutoSolve();
-            this.updateComputerStatus('🏆 TERPECAHKAN!', 'solved');
-            this.moveHistory = [];
-            this.showNotification('🎉 SELAMAT!', 2500);
-        }
-    }
-    
-    updateComputerStatus(msg, type) { const st = document.getElementById('computer-status'); if(st){ st.textContent = msg; st.className = 'computer-status'; if(type) st.classList.add(type); } }
-    checkSolved() {
-        for(const f of Object.values(this.faces)) { const c = f[0]; for(let i=1;i<9;i++) if(f[i] !== c) return false; }
-        this.stopTimer(); this.isGameActive = false;
-        const msgDiv = document.getElementById('game-message');
-        msgDiv.textContent = `🎉 SELAMAT! ${this.moveCount} langkah, ${this.formatTime(this.seconds)} 🎉`;
-        msgDiv.className = 'game-message success';
-        return true;
-    }
-    scramble() {
-        this.stopAutoSolve(); this.reset(true);
-        this.isGameActive = true; this.startTimer();
-        const moves = ['F','B','R','L','U','D','F2','R2','U2','D2','B2','L2',"F'","B'","R'","L'","U'","D'"];
-        for(let i=0;i<28;i++) this.performMove(moves[Math.floor(Math.random() * moves.length)], false);
-        this.updateComputerStatus(`🎲 Diacak 28 gerakan sisi luar.`, '');
-    }
-    reset(isInternal=false) {
-        this.stopAutoSolve();
-        this.faces = { 'U':Array(9).fill('white'),'D':Array(9).fill('yellow'),'F':Array(9).fill('red'),'B':Array(9).fill('orange'),'L':Array(9).fill('green'),'R':Array(9).fill('blue') };
-        this.moveCount = 0; this.seconds = 0; this.stopTimer(); this.isGameActive = false;
-        this.solutionMoves = []; this.currentStep = 0; this.moveHistory = [];
-        this.updateDisplay(); this.updateCubeVisual();
-        this.updateComputerStatus('✨ Reset.', '');
-        const msg = document.getElementById('game-message'); if(msg) msg.style.display = 'none';
-        if(this.stepNotifCube) this.stepNotifCube.style.display = 'none';
-    }
-    startTimer() { if(!this.timer) this.timer = setInterval(()=>{ this.seconds++; this.updateTimer(); }, 1000); }
-    stopTimer() { if(this.timer) { clearInterval(this.timer); this.timer=null; } }
-    updateTimer() { const el = document.getElementById('timer'); if(el) el.textContent = this.formatTime(this.seconds); }
-    updateDisplay() { const m = document.getElementById('move-counter'); if(m) m.textContent = this.moveCount; this.updateTimer(); }
-    formatTime(s) { return `${Math.floor(s/60).toString().padStart(2,'0')}:${(s%60).toString().padStart(2,'0')}`; }
-    
-    setupLearningMode() {
-        const bind = (id, fn) => { const el = document.getElementById(id); if(el) el.addEventListener('click', fn); };
-        bind("demo-inverse", () => { this.reset(); document.getElementById("learning-output").innerHTML = "🔁 Invers: F lalu F' = identitas"; setTimeout(()=>this.performMove("F"),200); setTimeout(()=>this.performMove("F'"),800); });
-        bind("demo-commutator", () => { this.reset(); document.getElementById("learning-output").innerHTML = "🔄 Komutator [F,R]"; let seq=["F","R","F'","R'"]; seq.forEach((m,i)=>setTimeout(()=>this.performMove(m),i*500)); });
-        bind("demo-conjugation", () => { this.reset(); document.getElementById("learning-output").innerHTML = "🔄 Konjugasi F R F'"; let seq=["F","R","F'"]; seq.forEach((m,i)=>setTimeout(()=>this.performMove(m),i*500)); });
-        bind("demo-noncomm", () => { this.reset(); document.getElementById("learning-output").innerHTML = "⚠️ F R ≠ R F"; let seq1=["F","R"]; seq1.forEach((m,i)=>setTimeout(()=>this.performMove(m),i*400)); setTimeout(()=>{ this.reset(); document.getElementById("learning-output").innerHTML = "⚠️ R F berbeda!"; ["R","F"].forEach((m,i)=>setTimeout(()=>this.performMove(m),i*400)); },2000); });
-    }
-}
+            initDOM() {
+                this.cubeElement = document.getElementById('rubiks-cube');
+                this.containerDrag = document.getElementById('cube-container-drag');
+                this.stepNotifCube = document.getElementById('step-notification-cube');
+            }
+            showNotification(msg, duration = 1800) {
+                if (this.stepNotifCube) {
+                    this.stepNotifCube.textContent = msg;
+                    this.stepNotifCube.style.display = 'block';
+                    setTimeout(() => { if (this.stepNotifCube) this.stepNotifCube.style.display = 'none'; }, duration);
+                }
+            }
+            initializeCube() {
+                if (!this.cubeElement) return;
+                this.cubeElement.innerHTML = '';
+                const faceOrder = { 'F': 'front', 'B': 'back', 'R': 'right', 'L': 'left', 'U': 'top', 'D': 'bottom' };
+                for (const [k, cls] of Object.entries(faceOrder)) {
+                    const faceEl = document.createElement('div');
+                    faceEl.className = `face ${cls}`;
+                    for (let i = 0; i < 9; i++) {
+                        const cubelet = document.createElement('div');
+                        cubelet.className = `cubelet ${this.faces[k][i]}`;
+                        faceEl.appendChild(cubelet);
+                    }
+                    this.cubeElement.appendChild(faceEl);
+                }
+            }
+            setupEventListeners() {
+                const bind = (id, cb) => { const el = document.getElementById(id); if (el) el.addEventListener('click', cb); };
+                bind('rotate-front', () => this.performMove('F'));
+                bind('rotate-front-prime', () => this.performMove("F'"));
+                bind('rotate-front-2', () => this.performMove('F2'));
+                bind('rotate-back', () => this.performMove('B'));
+                bind('rotate-back-prime', () => this.performMove("B'"));
+                bind('rotate-back-2', () => this.performMove('B2'));
+                bind('rotate-right', () => this.performMove('R'));
+                bind('rotate-right-prime', () => this.performMove("R'"));
+                bind('rotate-right-2', () => this.performMove('R2'));
+                bind('rotate-left', () => this.performMove('L'));
+                bind('rotate-left-prime', () => this.performMove("L'"));
+                bind('rotate-left-2', () => this.performMove('L2'));
+                bind('rotate-up', () => this.performMove('U'));
+                bind('rotate-up-prime', () => this.performMove("U'"));
+                bind('rotate-up-2', () => this.performMove('U2'));
+                bind('rotate-down', () => this.performMove('D'));
+                bind('rotate-down-prime', () => this.performMove("D'"));
+                bind('rotate-down-2', () => this.performMove('D2'));
+                bind('rotate-middle-vertical', () => this.performMove('M'));
+                bind('rotate-middle-vertical-prime', () => this.performMove("M'"));
+                bind('rotate-middle-vertical-2', () => this.performMove('M2'));
+                bind('rotate-middle-equatorial', () => this.performMove('E'));
+                bind('rotate-middle-equatorial-prime', () => this.performMove("E'"));
+                bind('rotate-middle-equatorial-2', () => this.performMove('E2'));
+                bind('rotate-middle-standing', () => this.performMove('S'));
+                bind('rotate-middle-standing-prime', () => this.performMove("S'"));
+                bind('rotate-middle-standing-2', () => this.performMove('S2'));
+                bind('reset-view', () => this.resetView());
+                bind('scramble-cube', () => this.scramble());
+                bind('reset-cube', () => this.reset());
+                bind('solve-cube', () => this.startAutoSolve());
+                bind('solve-step', () => this.nextStep());
+                bind('undo-move', () => this.undoLastMove());
+                const speed = document.getElementById('solve-speed');
+                if (speed) speed.addEventListener('change', (e) => { this.solveSpeed = parseInt(e.target.value); if (this
+                        .isSolving) this.restartAutoSolve(); });
+            }
+            setupMouseDrag() {
+                if (!this.containerDrag) return;
+                const onMouseDown = (e) => { e.preventDefault();
+                    this.dragging = true;
+                    this.startX = e.clientX;
+                    this.startY = e.clientY;
+                    this.startRotX = this.cubeRotation.x;
+                    this.startRotY = this.cubeRotation.y; if (this.cubeElement) this.cubeElement.style.transition = 'none';
+                    document.body.style.cursor = 'grabbing'; };
+                const onMouseMove = (e) => { if (!this.dragging) return; let dy = e.clientY - this.startY,
+                        dx = e.clientX - this.startX; let newY = this.startRotY + dx * 0.45; let newX = this.startRotX -
+                        dy * 0.45; newX = Math.min(85, Math.max(-85, newX)); this.cubeRotation.x = newX;
+                    this.cubeRotation.y = newY; this.updateCubeView(); };
+                const onMouseUp = () => { if (this.dragging) { this.dragging = false; if (this.cubeElement) this
+                        .cubeElement.style.transition = ''; document.body.style.cursor = ''; } };
+                this.containerDrag.addEventListener('mousedown', onMouseDown);
+                window.addEventListener('mousemove', onMouseMove);
+                window.addEventListener('mouseup', onMouseUp);
+                this.containerDrag.addEventListener('dragstart', (e) => e.preventDefault());
+            }
+            resetView() { this.cubeRotation = { x: -22, y: -25, z: 0 };
+                this.updateCubeView(); }
+            updateCubeView() { if (this.cubeElement) this.cubeElement.style.transform =
+                    `rotateX(${this.cubeRotation.x}deg) rotateY(${this.cubeRotation.y}deg) rotateZ(${this.cubeRotation.z}deg)`; }
 
-document.addEventListener('DOMContentLoaded', () => {
-    window.rubik = new RubiksCube3x3();
-    const modal = document.getElementById('user-manual-modal');
-    const openBtn = document.getElementById('open-manual');
-    const closeBtn = document.getElementById('close-manual');
-    const overlay = document.querySelector('.manual-overlay');
-    if(openBtn && modal) openBtn.addEventListener('click', () => modal.style.display = 'flex');
-    if(closeBtn && modal) closeBtn.addEventListener('click', () => modal.style.display = 'none');
-    if(overlay && modal) overlay.addEventListener('click', () => modal.style.display = 'none');
-});
-</script>
+            performMove(move, fromSolver = false) {
+                if (!this.isGameActive && !this.isSolving && !fromSolver) { this.isGameActive = true;
+                    this.startTimer(); }
+                if (!this.isSolving && !fromSolver) this.moveHistory.push(move);
+                let quarter = move.includes('2') ? 2 : 1;
+                if (!fromSolver && !this.isSolving) this.moveCount += quarter;
+                else if (fromSolver) this.moveCount += quarter;
+                this.updateDisplay();
+                this._applyMoveToState(move);
+                this.updateCubeVisual();
+                if (!this.isSolving && !fromSolver) this.checkSolved();
+            }
+
+            _applyMoveToState(move) {
+                const face = move[0];
+                const isPrime = move.includes("'"),
+                    isDouble = move.includes("2");
+                let times = isDouble ? 2 : (isPrime ? 3 : 1);
+                if (['F', 'B', 'R', 'L', 'U', 'D'].includes(face)) {
+                    for (let t = 0; t < times; t++) { this.rotateFaceClockwise(face);
+                        this.updateAdjacentFaces(face); }
+                } else if (face === 'M') this.rotateMiddleVertical(times);
+                else if (face === 'E') this.rotateMiddleEquatorial(times);
+                else if (face === 'S') this.rotateMiddleStanding(times);
+            }
+
+            rotateMiddleVertical(times) {
+                const cycles = [
+                    [
+                        ['U', 1],
+                        ['F', 1],
+                        ['D', 1],
+                        ['B', 1]
+                    ],
+                    [
+                        ['U', 4],
+                        ['F', 4],
+                        ['D', 4],
+                        ['B', 4]
+                    ],
+                    [
+                        ['U', 7],
+                        ['F', 7],
+                        ['D', 7],
+                        ['B', 7]
+                    ]
+                ];
+                for (let t = 0; t < times; t++) {
+                    for (let cycle of cycles) this.cyclePositions(cycle, 1);
+                }
+            }
+            rotateMiddleEquatorial(times) {
+                const cycles = [
+                    [
+                        ['F', 3],
+                        ['R', 3],
+                        ['B', 3],
+                        ['L', 3]
+                    ],
+                    [
+                        ['F', 4],
+                        ['R', 4],
+                        ['B', 4],
+                        ['L', 4]
+                    ],
+                    [
+                        ['F', 5],
+                        ['R', 5],
+                        ['B', 5],
+                        ['L', 5]
+                    ]
+                ];
+                for (let t = 0; t < times; t++) {
+                    for (let cycle of cycles) this.cyclePositions(cycle, 1);
+                }
+            }
+            rotateMiddleStanding(times) {
+                const cycles = [
+                    [
+                        ['U', 3],
+                        ['R', 1],
+                        ['D', 5],
+                        ['L', 7]
+                    ],
+                    [
+                        ['U', 4],
+                        ['R', 4],
+                        ['D', 4],
+                        ['L', 4]
+                    ],
+                    [
+                        ['U', 5],
+                        ['R', 7],
+                        ['D', 3],
+                        ['L', 1]
+                    ]
+                ];
+                for (let t = 0; t < times; t++) {
+                    for (let cycle of cycles) this.cyclePositions(cycle, 1);
+                }
+            }
+
+            rotateFaceClockwise(face) {
+                const t = this.faces[face].slice();
+                this.faces[face] = [t[6], t[3], t[0], t[7], t[4], t[1], t[8], t[5], t[2]];
+            }
+            cyclePositions(list, times = 1) {
+                const vals = list.map(([f, i]) => this.faces[f][i]);
+                const n = vals.length;
+                const out = vals.slice();
+                for (let i = 0; i < n; i++) out[(i + times) % n] = vals[i];
+                for (let i = 0; i < n; i++) { const [f, idx] = list[i];
+                    this.faces[f][idx] = out[i]; }
+            }
+            updateAdjacentFaces(face) {
+                const cycles = {
+                    'F': [
+                        ['U', 6],
+                        ['U', 7],
+                        ['U', 8],
+                        ['R', 0],
+                        ['R', 3],
+                        ['R', 6],
+                        ['D', 2],
+                        ['D', 1],
+                        ['D', 0],
+                        ['L', 8],
+                        ['L', 5],
+                        ['L', 2]
+                    ],
+                    'B': [
+                        ['U', 2],
+                        ['U', 1],
+                        ['U', 0],
+                        ['L', 0],
+                        ['L', 3],
+                        ['L', 6],
+                        ['D', 6],
+                        ['D', 7],
+                        ['D', 8],
+                        ['R', 8],
+                        ['R', 5],
+                        ['R', 2]
+                    ],
+                    'R': [
+                        ['U', 8],
+                        ['U', 5],
+                        ['U', 2],
+                        ['B', 0],
+                        ['B', 3],
+                        ['B', 6],
+                        ['D', 8],
+                        ['D', 5],
+                        ['D', 2],
+                        ['F', 8],
+                        ['F', 5],
+                        ['F', 2]
+                    ],
+                    'L': [
+                        ['U', 0],
+                        ['U', 3],
+                        ['U', 6],
+                        ['F', 0],
+                        ['F', 3],
+                        ['F', 6],
+                        ['D', 0],
+                        ['D', 3],
+                        ['D', 6],
+                        ['B', 8],
+                        ['B', 5],
+                        ['B', 2]
+                    ],
+                    'U': [
+                        ['B', 0],
+                        ['B', 1],
+                        ['B', 2],
+                        ['R', 0],
+                        ['R', 1],
+                        ['R', 2],
+                        ['F', 0],
+                        ['F', 1],
+                        ['F', 2],
+                        ['L', 0],
+                        ['L', 1],
+                        ['L', 2]
+                    ],
+                    'D': [
+                        ['F', 6],
+                        ['F', 7],
+                        ['F', 8],
+                        ['R', 6],
+                        ['R', 7],
+                        ['R', 8],
+                        ['B', 6],
+                        ['B', 7],
+                        ['B', 8],
+                        ['L', 6],
+                        ['L', 7],
+                        ['L', 8]
+                    ]
+                };
+                const list = cycles[face];
+                if (list) this.cyclePositions(list, 3);
+            }
+
+            updateCubeVisual() {
+                const faceMap = { 'F': 'front', 'B': 'back', 'R': 'right', 'L': 'left', 'U': 'top', 'D': 'bottom' };
+                for (const [k, cls] of Object.entries(faceMap)) {
+                    const faceEl = document.querySelector(`.face.${cls}`);
+                    if (!faceEl) continue;
+                    const cubelets = faceEl.querySelectorAll('.cubelet');
+                    this.faces[k].forEach((color, i) => { cubelets[i].className = `cubelet ${color}`; });
+                }
+            }
+
+            getInverseMoveString(move) {
+                if (move.includes('2')) return move;
+                else if (move.includes("'")) return move.replace("'", '');
+                else return move + "'";
+            }
+            undoLastMove() {
+                if (this.isSolving) this.stopAutoSolve();
+                if (this.moveHistory.length === 0) { this.updateComputerStatus("⚠️ Tidak ada gerakan.", '');
+                    return; }
+                const last = this.moveHistory.pop();
+                const inv = this.getInverseMoveString(last);
+                let q = last.includes('2') ? 2 : 1;
+                this.moveCount = Math.max(0, this.moveCount - q);
+                this.updateDisplay();
+                this._applyMoveToState(inv);
+                this.updateCubeVisual();
+                if (this.checkSolved()) this.updateComputerStatus("✅ Solved!", 'solved');
+                else { if (!this.isGameActive && !this.checkSolved()) { this.isGameActive = true;
+                        this.startTimer(); } this.updateComputerStatus(`↩️ Undo: ${last}`, ''); }
+            }
+
+            generateSolution() { return [...this.moveHistory].reverse().map(m => this.getInverseMoveString(m)); }
+
+            startAutoSolve() {
+                if (this.isSolving) { this.stopAutoSolve(); return; }
+                if (this.checkSolved()) { this.updateComputerStatus("✅ Sudah solved!", 'solved'); return; }
+                if (this.moveHistory.length === 0) { this.updateComputerStatus("⚠️ Belum ada gerakan. Acak dulu.",
+                    ''); return; }
+                this.isSolving = true;
+                this.solutionMoves = this.generateSolution();
+                this.currentStep = 0;
+                this.updateComputerStatus(`🧩 Solve (${this.solutionMoves.length} langkah)`, 'solving');
+                this.solveInterval = setInterval(() => { this.executeNextMove(); }, this.solveSpeed);
+            }
+            stopAutoSolve() { this.isSolving = false; if (this.solveInterval) { clearInterval(this.solveInterval);
+                    this.solveInterval = null; } this.updateComputerStatus('⏸️ Solve dihentikan', ''); }
+            restartAutoSolve() { if (this.isSolving) { this.stopAutoSolve(); setTimeout(() => this.startAutoSolve(),
+                    80); } }
+
+            nextStep() {
+                if (this.isSolving) { this.executeNextMove(); return; }
+                this.solutionMoves = this.generateSolution();
+                if (this.solutionMoves.length === 0) { this.updateComputerStatus('⚠️ Tidak ada langkah.', '');
+                    this.showNotification('✅ Tidak ada langkah', 1500); return; }
+                const next = this.solutionMoves[0];
+                this.showNotification(`🔧 Step: ${next}`, 1800);
+                this.updateComputerStatus(`⚡ Step manual: ${next}`, 'solving');
+                this.isSolving = true;
+                this.executeNextMove();
+                this.isSolving = false;
+            }
+            executeNextMove() {
+                if (this.currentStep >= this.solutionMoves.length) {
+                    this.stopAutoSolve();
+                    if (this.checkSolved()) { this.updateComputerStatus('🎉 SELESAI!', 'solved');
+                        this.showNotification('🏆 Solved!', 2000); } else this.updateComputerStatus('Selesai.', '');
+                    return;
+                }
+                const move = this.solutionMoves[this.currentStep++];
+                this.showNotification(`🔁 ${move} (${this.currentStep}/${this.solutionMoves.length})`, 1500);
+                const prev = this.isSolving;
+                this.isSolving = true;
+                this.performMove(move, true);
+                this.isSolving = prev;
+                this.updateComputerStatus(`⚡ ${this.currentStep}/${this.solutionMoves.length}: ${move}`, 'solving');
+                if (this.checkSolved()) {
+                    this.stopAutoSolve();
+                    this.updateComputerStatus('🏆 TERPECAHKAN!', 'solved');
+                    this.moveHistory = [];
+                    this.showNotification('🎉 SELAMAT!', 2500);
+                }
+            }
+
+            updateComputerStatus(msg, type) { const st = document.getElementById('computer-status'); if (st) { st
+                        .textContent = msg;
+                    st.className = 'computer-status'; if (type) st.classList.add(type); } }
+            checkSolved() {
+                for (const f of Object.values(this.faces)) { const c = f[0]; for (let i = 1; i < 9; i++) if (f[i] !==
+                        c) return false; }
+                this.stopTimer();
+                this.isGameActive = false;
+                const msgDiv = document.getElementById('game-message');
+                msgDiv.textContent = `🎉 SELAMAT! ${this.moveCount} langkah, ${this.formatTime(this.seconds)} 🎉`;
+                msgDiv.className = 'game-message success';
+                return true;
+            }
+            scramble() {
+                this.stopAutoSolve();
+                this.reset(true);
+                this.isGameActive = true;
+                this.startTimer();
+                const moves = ['F', 'B', 'R', 'L', 'U', 'D', 'F2', 'R2', 'U2', 'D2', 'B2', 'L2', "F'", "B'", "R'", "L'",
+                    "U'", "D'"
+                ];
+                for (let i = 0; i < 28; i++) this.performMove(moves[Math.floor(Math.random() * moves.length)],
+                false);
+                this.updateComputerStatus(`🎲 Diacak 28 gerakan sisi luar.`, '');
+            }
+            reset(isInternal = false) {
+                this.stopAutoSolve();
+                this.faces = { 'U': Array(9).fill('white'), 'D': Array(9).fill('yellow'), 'F': Array(9).fill('red'),
+                    'B': Array(9).fill('orange'), 'L': Array(9).fill('green'), 'R': Array(9).fill('blue') };
+                this.moveCount = 0;
+                this.seconds = 0;
+                this.stopTimer();
+                this.isGameActive = false;
+                this.solutionMoves = [];
+                this.currentStep = 0;
+                this.moveHistory = [];
+                this.updateDisplay();
+                this.updateCubeVisual();
+                this.updateComputerStatus('✨ Reset.', '');
+                const msg = document.getElementById('game-message');
+                if (msg) msg.style.display = 'none';
+                if (this.stepNotifCube) this.stepNotifCube.style.display = 'none';
+            }
+            startTimer() { if (!this.timer) this.timer = setInterval(() => { this.seconds++;
+                    this.updateTimer(); }, 1000); }
+            stopTimer() { if (this.timer) { clearInterval(this.timer);
+                    this.timer = null; } }
+            updateTimer() { const el = document.getElementById('timer'); if (el) el.textContent = this.formatTime(this
+                    .seconds); }
+            updateDisplay() { const m = document.getElementById('move-counter'); if (m) m.textContent = this.moveCount;
+                this.updateTimer(); }
+            formatTime(s) { return `${Math.floor(s/60).toString().padStart(2,'0')}:${(s%60).toString().padStart(2,'0')}`; }
+
+            setupLearningMode() {
+                const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click',
+                        fn); };
+                bind("demo-inverse", () => { this.reset();
+                    document.getElementById("learning-output").innerHTML = "🔁 Invers: F lalu F' = identitas";
+                    setTimeout(() => this.performMove("F"), 200);
+                    setTimeout(() => this.performMove("F'"), 800); });
+                bind("demo-commutator", () => { this.reset();
+                    document.getElementById("learning-output").innerHTML = "🔄 Komutator [F,R]";
+                    let seq = ["F", "R", "F'", "R'"];
+                    seq.forEach((m, i) => setTimeout(() => this.performMove(m), i * 500)); });
+                bind("demo-conjugation", () => { this.reset();
+                    document.getElementById("learning-output").innerHTML = "🔄 Konjugasi F R F'";
+                    let seq = ["F", "R", "F'"];
+                    seq.forEach((m, i) => setTimeout(() => this.performMove(m), i * 500)); });
+                bind("demo-noncomm", () => { this.reset();
+                    document.getElementById("learning-output").innerHTML = "⚠️ F R ≠ R F";
+                    let seq1 = ["F", "R"];
+                    seq1.forEach((m, i) => setTimeout(() => this.performMove(m), i * 400));
+                    setTimeout(() => { this.reset();
+                        document.getElementById("learning-output").innerHTML = "⚠️ R F berbeda!";
+                        ["R", "F"].forEach((m, i) => setTimeout(() => this.performMove(m), i * 400)); }, 2000); });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.rubik = new RubiksCube3x3();
+            const modal = document.getElementById('user-manual-modal');
+            const openBtn = document.getElementById('open-manual');
+            const closeBtn = document.getElementById('close-manual');
+            const overlay = document.querySelector('.manual-overlay');
+            if (openBtn && modal) openBtn.addEventListener('click', () => modal.style.display = 'flex');
+            if (closeBtn && modal) closeBtn.addEventListener('click', () => modal.style.display = 'none');
+            if (overlay && modal) overlay.addEventListener('click', () => modal.style.display = 'none');
+        });
+    </script>
 </body>
 </html>
